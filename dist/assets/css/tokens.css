@@ -1,6 +1,10 @@
 /* ==========================================================================
    Futuriloop Design System Tokens
-   Inspired by Hoop Interactive's Apple-grade editorial + precision aesthetic
+   Official 4-Color Brand Palette:
+   - Midnight Navy  #0B1F33  main background, dark sections, text on light
+   - Electric Lime  #C6F432  accent: buttons, highlights, one keyword, "oo"
+   - Mist           #E8EEF4  soft backgrounds, cards, subtle UI elements
+   - White          #FFFFFF  clean spacing, text on navy
    ========================================================================== */
 
 :root {
@@ -9,40 +13,40 @@
   --font-serif: "Alegreya", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* Core Brand Palette (White Light Surfaces + Deep Navy & Lime Dark Surfaces) */
-  --color-paper: #ffffff;
-  --color-mist: #f5f5f7;
-  --color-brand: #07101e;
-  --color-ink: #07101e;
-  --color-obsidian: #050b14;
-  --color-lime: #c6f432;
-  --color-lime-hover: #d3f759;
+  /* Official 4-Color Brand Palette */
+  --color-paper: #FFFFFF;
+  --color-mist: #E8EEF4;
+  --color-brand: #0B1F33;
+  --color-ink: #0B1F33;
+  --color-obsidian: #0B1F33;
+  --color-lime: #C6F432;
+  --color-lime-hover: #C6F432;
 
-  /* Text & Hairlines (Light Surfaces - Crisp Navy Slate) */
-  --color-grey: #2c3e5a;
-  --color-grey-light: #475d80;
-  --color-line: #d2d2d7;
-  --color-line-soft: rgba(0, 0, 0, 0.08);
+  /* Text & Hairlines (Light Surfaces — pure Midnight Navy opacity scale) */
+  --color-grey: rgba(11, 31, 51, 0.72);
+  --color-grey-light: rgba(11, 31, 51, 0.56);
+  --color-line: rgba(11, 31, 51, 0.16);
+  --color-line-soft: rgba(11, 31, 51, 0.08);
 
-  /* Text & Hairlines (Dark Surfaces) */
-  --color-dark-1: #ffffff;
-  --color-dark-2: #aeaeb2;
-  --color-dark-3: #86868b;
-  --color-dark-accent: #d2d2d7;
-  --color-dark-line: rgba(255, 255, 255, 0.12);
+  /* Text & Hairlines (Dark Midnight Navy Surfaces — pure White & Mist scale) */
+  --color-dark-1: #FFFFFF;
+  --color-dark-2: #E8EEF4;
+  --color-dark-3: rgba(232, 238, 244, 0.68);
+  --color-dark-accent: #E8EEF4;
+  --color-dark-line: rgba(255, 255, 255, 0.14);
   --color-dark-line-strong: rgba(255, 255, 255, 0.24);
-  --color-dark-raised: rgba(255, 255, 255, 0.05);
+  --color-dark-raised: rgba(255, 255, 255, 0.06);
 
-  /* Navy Blue + Lime Green Accent (Replacing Sky Blue) */
-  --color-blue: #c6f432;
-  --color-blue-text: #0b1d3a;
-  --color-blue-hover: #132c54;
-  --color-blue-soft: rgba(11, 29, 58, 0.08);
-  --color-blue-line: rgba(198, 244, 50, 0.35);
+  /* Accent Aliases (Locked strictly to Electric Lime & Midnight Navy) */
+  --color-blue: #C6F432;
+  --color-blue-text: #0B1F33;
+  --color-blue-hover: #0B1F33;
+  --color-blue-soft: rgba(11, 31, 51, 0.08);
+  --color-blue-line: rgba(198, 244, 50, 0.42);
 
-  /* Status Colors */
-  --color-ok: #34c759;
-  --color-ok-deep: #248a3d;
+  /* Status Colors (functional feedback only) */
+  --color-ok: #C6F432;
+  --color-ok-deep: #0B1F33;
   --color-warn: #f99c00;
   --color-danger: #e40014;
 

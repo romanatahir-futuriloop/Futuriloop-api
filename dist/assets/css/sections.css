@@ -11842,14 +11842,32 @@
   transition: opacity 0.28s ease, transform 0.5s ease, filter 0.35s ease;
 }
 
-/* Interactive Mini App Screens Inside .fl-prod-phone */
+/* Interactive Mini App Screens Inside .fl-prod-phone (Bright Authentic iPhone UI) */
 .fl-prod-phone--interactive {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  width: clamp(162px, 27%, 198px) !important;
-  aspect-ratio: 9 / 17.8 !important;
+  width: clamp(172px, 28%, 206px) !important;
+  aspect-ratio: 9 / 18.2 !important;
+  padding: 7px !important;
+  border-radius: 26px !important;
+  background: #0F172A !important;
+  border: 2.5px solid #334155 !important;
+  box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(198, 244, 50, 0.28) !important;
   pointer-events: auto;
+}
+
+.fl-prod-phone--interactive .fl-prod-phone__notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34%;
+  height: 11px;
+  margin: 0;
+  border-radius: 999px;
+  background: #0F172A;
+  z-index: 6;
 }
 
 .fl-mini-app {
@@ -11857,11 +11875,13 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  border-radius: 14px;
-  padding: 9px;
-  gap: 7px;
+  border-radius: 20px;
+  padding: 8px 9px 7px;
+  gap: 6px;
   overflow: hidden;
-  color: #FFFFFF;
+  background: #F8FAFC !important;
+  border: 0 !important;
+  color: #0B1F33 !important;
 }
 
 .fl-mini-app.is-active {
@@ -11880,14 +11900,20 @@
   }
 }
 
-.fl-mini-app--envision {
-  background: linear-gradient(165deg, #160D2E 0%, #0A1024 65%, #071322 100%);
-  border: 1px solid rgba(192, 132, 252, 0.25);
+.fl-ios-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #0B1F33;
+  padding: 0 4px 2px;
 }
 
-.fl-mini-app--legacy {
-  background: linear-gradient(165deg, #0D1E34 0%, #091526 60%, #141B29 100%);
-  border: 1px solid rgba(229, 193, 108, 0.32);
+.fl-ios-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
 .fl-mapp-bar {
@@ -11895,27 +11921,120 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  padding: 2px 2px 0;
 }
 
 .fl-mapp-brand {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #FFFFFF;
-}
-
-.fl-mapp-brand--gold {
-  color: #F3D487;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0B1F33 !important;
 }
 
 .fl-mapp-tag {
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 800;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(198, 244, 50, 0.18);
-  color: #C6F432;
-  border: 1px solid rgba(198, 244, 50, 0.45);
+  background: #C6F432 !important;
+  color: #0B1F33 !important;
+  border: 0 !important;
+}
+
+.fl-ios-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 9px;
+  box-shadow: 0 6px 14px -10px rgba(11, 31, 51, 0.16);
+}
+
+.fl-ios-card__k {
+  display: block;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.fl-ios-card__v {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  color: #0B1F33;
+  letter-spacing: -0.02em;
+  margin: 2px 0;
+}
+
+.fl-ios-card__s {
+  display: block;
+  font-size: 8.2px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.fl-ios-list {
+  display: grid;
+  gap: 4px;
+}
+
+.fl-ios-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #0B1F33;
+}
+
+.fl-ios-row b {
+  font-size: 7.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: rgba(198, 244, 50, 0.38);
+  color: #0B1F33;
+}
+
+.fl-ios-tabs {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.fl-ios-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 7px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.fl-ios-tab.is-on {
+  color: #0B1F33;
+  font-weight: 900;
+}
+
+.fl-ios-tab i {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.fl-ios-tab.is-on i {
+  background: #C6F432;
 }
 
 .fl-mapp-rec {

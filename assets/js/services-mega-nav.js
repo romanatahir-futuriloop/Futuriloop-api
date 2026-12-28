@@ -135,6 +135,7 @@
     const style = document.createElement("style");
     style.id = "flHoopUnifiedNavCss";
     style.textContent = `
+      .top-strip { display: none !important; }
       .fl-hnav-bar {
         position: sticky !important; top: 0 !important; z-index: 999 !important;
         height: 68px !important; margin: 0 !important; padding: 0 !important;

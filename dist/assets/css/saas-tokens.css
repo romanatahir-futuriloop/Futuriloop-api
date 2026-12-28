@@ -1,37 +1,38 @@
 /* ==========================================================================
-   futuriloop — Clean Futuristic SaaS-Agency Design Tokens
+   futuriloop — Unified 4-Color SaaS Design Tokens
+   Midnight Navy #0B1F33 · Electric Lime #C6F432 · Mist #E8EEF4 · White #FFFFFF
    ========================================================================== */
 :root {
   /* Fonts */
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Surface & Background */
-  --bg-page: #f8fafc;
-  --bg-white: #ffffff;
-  --bg-navy-footer: #0b1220;
+  --bg-page: #E8EEF4;
+  --bg-white: #FFFFFF;
+  --bg-navy-footer: #0B1F33;
 
   /* Typography Colors */
-  --ink-navy: #0f172a;
-  --ink-slate: #475569;
-  --ink-muted: #64748b;
+  --ink-navy: #0B1F33;
+  --ink-slate: rgba(11, 31, 51, 0.74);
+  --ink-muted: rgba(11, 31, 51, 0.56);
 
   /* Brand Accents */
-  --blue-from: #0b7bc4;
-  --blue-to: #1e9be8;
-  --blue-btn: #1a8fe3;
-  --coral: #ff5a2c;
-  --coral-hover: #f24a1b;
-  --coral-soft: rgba(255, 90, 44, 0.12);
-  --lavender: #a78bfa;
-  --ok-green: #16a34a;
+  --blue-from: #0B1F33;
+  --blue-to: #0B1F33;
+  --blue-btn: #C6F432;
+  --coral: #C6F432;
+  --coral-hover: #C6F432;
+  --coral-soft: rgba(198, 244, 50, 0.18);
+  --lavender: #E8EEF4;
+  --ok-green: #C6F432;
   --err-red: #dc2626;
 
   /* Borders & Shadows */
-  --border-card: rgba(15, 23, 42, 0.08);
-  --shadow-card: 0 8px 30px rgba(15, 23, 42, 0.06);
-  --shadow-card-hover: 0 18px 44px rgba(15, 23, 42, 0.11);
-  --shadow-coral: 0 12px 26px -8px rgba(255, 90, 44, 0.45);
-  --shadow-blue: 0 12px 26px -8px rgba(26, 143, 227, 0.4);
+  --border-card: rgba(11, 31, 51, 0.08);
+  --shadow-card: 0 8px 30px rgba(11, 31, 51, 0.06);
+  --shadow-card-hover: 0 18px 44px rgba(11, 31, 51, 0.12);
+  --shadow-coral: 0 12px 26px -8px rgba(198, 244, 50, 0.42);
+  --shadow-blue: 0 12px 26px -8px rgba(11, 31, 51, 0.28);
 
   /* Radii & Spacing */
   --radius-card: 16px;
