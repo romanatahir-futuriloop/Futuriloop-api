@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Social Media and Content Production across Instagram, TikTok, YouTube, LinkedIn, Facebook, and X">
+  <defs>
+    <!-- Deep Midnight Navy Studio Backdrop -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071626"/>
+      <stop offset="52%" stop-color="#0B1F33"/>
+      <stop offset="100%" stop-color="#0E2942"/>
+    </linearGradient>
+    <radialGradient id="limeAura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#C6F432" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0B1F33" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkAura" cx="24%" cy="34%" r="32%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B1F33" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Official Brand Gradients -->
+    <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="35%" stop-color="#F97316"/>
+      <stop offset="68%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ytGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B3B"/>
+      <stop offset="100%" stop-color="#C81E1E"/>
+    </linearGradient>
+    <linearGradient id="liGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A66C2"/>
+      <stop offset="100%" stop-color="#004182"/>
+    </linearGradient>
+    <linearGradient id="fbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1877F2"/>
+      <stop offset="100%" stop-color="#0E52B8"/>
+    </linearGradient>
+    <linearGradient id="ttGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="xGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft Studio Elevation Shadows -->
+    <filter id="tileShad" x="-30%" y="-25%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020912" flood-opacity="0.65"/>
+    </filter>
+    <filter id="pillShad" x="-20%" y="-25%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020912" flood-opacity="0.5"/>
+    </filter>
+    <filter id="limeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#C6F432" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Background + Subtle Architectural Grid -->
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#limeAura)"/>
+  <rect width="1200" height="750" fill="url(#pinkAura)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="750"/>
+    <line x1="400" y1="0" x2="400" y2="750"/>
+    <line x1="600" y1="0" x2="600" y2="750"/>
+    <line x1="800" y1="0" x2="800" y2="750"/>
+    <line x1="1000" y1="0" x2="1000" y2="750"/>
+  </g>
+
+  <!-- Subtle Connecting Orbit Rings -->
+  <ellipse cx="600" cy="375" rx="440" ry="220" fill="none" stroke="#C6F432" stroke-opacity="0.16" stroke-width="1.8" stroke-dasharray="8 10"/>
+  <ellipse cx="600" cy="375" rx="310" ry="155" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.4"/>
+
+  <!-- 1. INSTAGRAM (Hero Left-Center Tile) -->
+  <g transform="translate(278, 252) rotate(-10)" filter="url(#tileShad)">
+    <rect x="-92" y="-92" width="184" height="184" rx="44" fill="url(#igGrad)"/>
+    <rect x="-92" y="-92" width="184" height="92" rx="44" fill="url(#gloss)"/>
+    <rect x="-92" y="-92" width="184" height="184" rx="44" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2.5"/>
+    <rect x="-52" y="-52" width="104" height="104" rx="28" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+    <circle cx="33" cy="-33" r="8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 2. LINKEDIN (Top-Center Tile) -->
+  <g transform="translate(555, 198) rotate(5)" filter="url(#tileShad)">
+    <rect x="-82" y="-82" width="164" height="164" rx="38" fill="url(#liGrad)"/>
+    <rect x="-82" y="-82" width="164" height="82" rx="38" fill="url(#gloss)"/>
+    <rect x="-82" y="-82" width="164" height="164" rx="38" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="2.5"/>
+    <text x="0" y="32" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="94" fill="#FFFFFF" letter-spacing="-3">in</text>
+  </g>
+
+  <!-- 3. TIKTOK (Right-Upper Tile) -->
+  <g transform="translate(848, 232) rotate(11)" filter="url(#tileShad)">
+    <rect x="-86" y="-86" width="172" height="172" rx="40" fill="url(#ttGrad)"/>
+    <rect x="-86" y="-86" width="172" height="86" rx="40" fill="url(#gloss)"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="40" fill="none" stroke="#25F4EE" stroke-opacity="0.4" stroke-width="2.5"/>
+    <!-- Cyan offset -->
+    <path d="M12,-46 L12,20 C12,35 0,46 -15,46 C-30,46 -41,35 -41,20 C-41,5 -30,-6 -15,-6 C-9,-6 -4,-4 0,-1 L0,-48 L16,-48 C20,-30 33,-18 50,-16 L50,0 C36,-2 22,-9 12,-20 Z" fill="#25F4EE" transform="translate(-5,-4)"/>
+    <!-- Pink offset -->
+    <path d="M12,-46 L12,20 C12,35 0,46 -15,46 C-30,46 -41,35 -41,20 C-41,5 -30,-6 -15,-6 C-9,-6 -4,-4 0,-1 L0,-48 L16,-48 C20,-30 33,-18 50,-16 L50,0 C36,-2 22,-9 12,-20 Z" fill="#FE2C55" transform="translate(5,4)"/>
+    <!-- Pure white core -->
+    <path d="M12,-46 L12,20 C12,35 0,46 -15,46 C-30,46 -41,35 -41,20 C-41,5 -30,-6 -15,-6 C-9,-6 -4,-4 0,-1 L0,-48 L16,-48 C20,-30 33,-18 50,-16 L50,0 C36,-2 22,-9 12,-20 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 4. YOUTUBE (Center-Bottom Hero Tile) -->
+  <g transform="translate(612, 476) rotate(-4)" filter="url(#tileShad)">
+    <rect x="-106" y="-76" width="212" height="152" rx="38" fill="url(#ytGrad)"/>
+    <rect x="-106" y="-76" width="212" height="76" rx="38" fill="url(#gloss)"/>
+    <rect x="-106" y="-76" width="212" height="152" rx="38" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="2.5"/>
+    <polygon points="-24,-34 42,0 -24,34" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 5. FACEBOOK (Bottom-Left Tile) -->
+  <g transform="translate(332, 512) rotate(8)" filter="url(#tileShad)">
+    <rect x="-78" y="-78" width="156" height="156" rx="36" fill="url(#fbGrad)"/>
+    <rect x="-78" y="-78" width="156" height="78" rx="36" fill="url(#gloss)"/>
+    <rect x="-78" y="-78" width="156" height="156" rx="36" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2.5"/>
+    <text x="6" y="54" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="136" fill="#FFFFFF">f</text>
+  </g>
+
+  <!-- 6. X / TWITTER (Bottom-Right Tile) -->
+  <g transform="translate(894, 492) rotate(-9)" filter="url(#tileShad)">
+    <rect x="-76" y="-76" width="152" height="152" rx="36" fill="url(#xGrad)"/>
+    <rect x="-76" y="-76" width="152" height="76" rx="36" fill="url(#gloss)"/>
+    <rect x="-76" y="-76" width="152" height="152" rx="36" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2.5"/>
+    <path d="M-38,-36 L-12,-36 L6,-10 L28,-36 L40,-36 L12,-2 L42,36 L16,36 L-4,8 L-28,36 L-40,36 L-10,0 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Clean Centered Composition (Zero Corner Badge Overlap) -->
+</svg>

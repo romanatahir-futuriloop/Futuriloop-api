@@ -1,0 +1,676 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White-Label CTO & AI Rescue Partner Program for Agencies | Futuriloop</title>
+  <meta name="description" content="Partner with Futuriloop under strict NDA. Add senior B2B SaaS, ERP/DMS engineering, and 48-hour AI rescue under your agency banner with wholesale sprint rates.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/futuriloop-symbol-lime.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=walogo2">
+  <link rel="stylesheet" href="assets/css/sections.css?v=audit6">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=mob2">
+  <style>
+    :root { --navy: #0B1F33; --navy-deep: #071525; --lime: #C6F432; --mist: #F4F7FA; --muted: #52657A; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', -apple-system, sans-serif; color: var(--navy); background: #FFFFFF; overflow-x: clip; }
+    .fl-x { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+    .fl-serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+
+    /* Glass Header */
+    .pg-header { position: sticky; top: 0; z-index: 90; padding: 14px 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(11,31,51,0.06); }
+    .pg-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .pg-brand { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: #FFF; border: 1px solid rgba(11,31,51,0.09); box-shadow: 0 8px 24px -14px rgba(11,31,51,0.2); text-decoration: none; }
+    .pg-nav { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.95); border: 1px solid rgba(11,31,51,0.09); box-shadow: 0 12px 30px -16px rgba(11,31,51,0.16); }
+    .pg-nav > a { padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #334155; text-decoration: none; transition: color .2s, background .2s; }
+    .pg-nav > a:hover { color: var(--navy); background: #F1F5F9; }
+    .pg-nav > a.is-active { color: var(--navy); font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
+    .pg-nav > a.is-active::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px var(--lime); }
+    .pg-cta-pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--lime); color: var(--navy); font-size: 13.5px; font-weight: 800; text-decoration: none; }
+
+    .btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: var(--lime); color: var(--navy); font-size: 14.5px; font-weight: 800; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(198,244,50,0.7); }
+    .btn-white { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: #FFF; color: var(--navy); font-size: 14.5px; font-weight: 800; text-decoration: none; transition: transform .2s; }
+    .btn-white:hover { transform: translateY(-2px); }
+    .btn-navy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: var(--navy); color: #FFF; font-size: 14.5px; font-weight: 800; text-decoration: none; transition: transform .2s; }
+    .btn-navy:hover { transform: translateY(-2px); background: #143252; }
+
+    /* 1. DARK HERO + AGENCY CHAT TRANSFORMATION CARD (Hoop /partners/ Rhythm) */
+    .pt-hero { padding: 78px 0 84px; background: radial-gradient(circle at 50% 0%, rgba(198,244,50,0.16) 0%, rgba(11,31,51,0) 50%), var(--navy); color: #FFF; text-align: center; }
+    .pt-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(198,244,50,0.12); border: 1px solid rgba(198,244,50,0.45); color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+    .pt-hero h1 { margin: 0 auto 18px; max-width: 900px; font-size: clamp(36px, 4.8vw, 62px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 900; }
+    .pt-hero__lead { margin: 0 auto 28px; max-width: 620px; font-size: 17px; line-height: 1.6; color: #CBD5E1; }
+    .pt-hero__ctas { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 48px; }
+
+    /* Hero Agency Showcase Card */
+    .pt-chat-card { margin: 0 auto; max-width: 880px; padding: 34px; border-radius: 26px; background: #071525; border: 1.5px solid rgba(198,244,50,0.35); box-shadow: 0 34px 72px -28px rgba(0,0,0,0.75); display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; text-align: left; }
+    .pt-chat-card h3 { margin: 8px 0 12px; font-size: 26px; font-weight: 900; line-height: 1.15; }
+    .pt-chat-card p { margin: 0 0 18px; font-size: 14px; color: #94A3B8; line-height: 1.55; }
+    .pt-chat-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pt-chat-badges span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); font-size: 12px; font-weight: 700; color: #E2E8F0; }
+    .pt-bubbles { display: grid; gap: 12px; }
+    .pt-bub { padding: 14px 18px; border-radius: 18px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+    .pt-bub--client { background: rgba(255,255,255,0.08); color: #E2E8F0; border-bottom-left-radius: 4px; }
+    .pt-bub--old { background: rgba(255,90,95,0.12); border: 1px solid rgba(255,90,95,0.35); color: #FCA5A5; text-decoration: line-through; justify-self: end; border-bottom-right-radius: 4px; }
+    .pt-bub--new { background: var(--lime); color: var(--navy); font-weight: 800; justify-self: end; border-bottom-right-radius: 4px; box-shadow: 0 12px 26px -10px rgba(198,244,50,0.6); }
+
+    /* 2. TWO WAYS TO PARTNER (MIST BAND — Hoop Side-by-Side Comparison) */
+    .pt-programs { padding: 88px 0; background: var(--mist); }
+    .pt-sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .pt-sec-head h2 { margin: 10px 0 12px; font-size: clamp(30px, 3.8vw, 48px); font-weight: 900; letter-spacing: -0.03em; }
+    .pt-sec-head p { margin: 0; font-size: 16px; color: var(--muted); }
+    .pt-prog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .pt-prog-card { padding: 32px; border-radius: 24px; background: #FFF; border: 1.5px solid #DDE5EE; display: flex; flex-direction: column; gap: 20px; }
+    .pt-prog-card--wl { border-color: var(--navy); box-shadow: 0 24px 52px -26px rgba(11,31,51,0.24); }
+    .pt-prog-badge { display: inline-flex; width: fit-content; padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--lime); color: var(--navy); }
+    .pt-prog-badge--ref { background: var(--navy); color: #FFF; }
+    .pt-prog-card h3 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+    .pt-stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-radius: 14px; background: var(--navy); color: #FFF; font-size: 12px; font-weight: 700; text-align: center; }
+    .pt-stepper b { color: var(--lime); display: block; font-size: 14px; margin-bottom: 2px; }
+    .pt-prog-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+    .pt-prog-box { padding: 16px; border-radius: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+    .pt-prog-box h4 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #64748B; }
+    .pt-prog-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; color: #334155; font-weight: 600; }
+
+    /* 3. INTERACTIVE RECURRING EARNINGS CALCULATOR (WHITE BAND) */
+    .pt-calc-sec { padding: 88px 0; background: #FFFFFF; }
+    .pt-calc-toggle { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--mist); border: 1px solid #DDE5EE; margin-bottom: 28px; }
+    .pt-calc-toggle button { padding: 10px 22px; border-radius: 999px; border: 0; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 800; color: #475569; cursor: pointer; transition: all .2s; }
+    .pt-calc-toggle button.is-active { background: var(--navy); color: var(--lime); }
+    .pt-calc-box { display: grid; grid-template-columns: 1.15fr 0.85fr; border-radius: 26px; overflow: hidden; border: 1.5px solid #DDE5EE; box-shadow: 0 28px 60px -26px rgba(11,31,51,0.22); }
+    .pt-calc-left { padding: 36px; background: #FFF; display: grid; gap: 24px; }
+    .pt-slider-row label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .pt-slider-row label strong { color: #3F6212; background: rgba(198,244,50,0.4); padding: 2px 10px; border-radius: 999px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
+    .pt-slider-row input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+    .pt-calc-right { padding: 36px; background: var(--navy); color: #FFF; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .pt-calc-right__lbl { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #94A3B8; }
+    .pt-calc-right__val { font-size: clamp(40px, 4.5vw, 58px); font-weight: 900; letter-spacing: -0.04em; color: var(--lime); line-height: 1; }
+    .pt-calc-right p { margin: 0 0 10px; font-size: 14px; color: #CBD5E1; line-height: 1.55; }
+
+    /* 4. PARTNER PROMISE (DARK BAND) */
+    .pt-promise { padding: 84px 0; background: var(--navy); color: #FFF; }
+    .pt-promise__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 34px; }
+    .pt-prom-card { padding: 28px; border-radius: 22px; background: #071525; border: 1px solid rgba(198,244,50,0.3); }
+    .pt-prom-card span { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: var(--navy); font-size: 11px; font-weight: 900; margin-bottom: 14px; }
+    .pt-prom-card h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
+    .pt-prom-card p { margin: 0; font-size: 14px; line-height: 1.6; color: #CBD5E1; }
+
+    /* Pre-footer & Footer */
+    .pg-prefoot { padding: 72px 0; background: var(--lime); color: var(--navy); text-align: center; }
+    .pg-prefoot h2 { margin: 0 auto 14px; max-width: 700px; font-size: clamp(32px, 4vw, 50px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; }
+    .pg-prefoot p { margin: 0 auto 26px; max-width: 540px; font-size: 16px; color: #1E3A5F; font-weight: 500; }
+    .pg-footer { padding: 36px 0; background: var(--navy-deep); color: #94A3B8; font-size: 13px; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
+    .pg-footer a { color: var(--lime); text-decoration: none; font-weight: 700; margin: 0 10px; }
+
+    @media (max-width: 960px) {
+      .pg-nav { display: none; }
+      .pt-chat-card, .pt-prog-grid, .pt-calc-box, .pt-promise__grid { grid-template-columns: 1fr; }
+      .pt-prog-cols { grid-template-columns: 1fr; }
+    }
+      footer.contact-footer { background: #0B1F33 !important; color: #FFFFFF !important; }
+  </style>
+  <style id="flNoNavFlash">header.site-header,header.ab-header,header.sv-header,header.pg-header{visibility:hidden;height:68px;overflow:hidden}    footer.contact-footer { background: #0B1F33 !important; color: #FFFFFF !important; }
+  </style>
+  <!-- FL-SEO-START -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://futuriloop.com/partners.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Futuriloop">
+  <meta property="og:title" content="White-Label CTO &amp; AI Rescue Partner Program for Agencies | Futuriloop">
+  <meta property="og:description" content="Partner with Futuriloop under strict NDA. Add senior B2B SaaS, ERP/DMS engineering, and 48-hour AI rescue under your agency banner with wholesale sprint rates.">
+  <meta property="og:url" content="https://futuriloop.com/partners.html">
+  <meta property="og:image" content="https://futuriloop.com/assets/img/services/sv-squad.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@faizanbinnaeemm">
+  <meta name="twitter:title" content="White-Label CTO &amp; AI Rescue Partner Program for Agencies | Futuriloop">
+  <meta name="twitter:description" content="Partner with Futuriloop under strict NDA. Add senior B2B SaaS, ERP/DMS engineering, and 48-hour AI rescue under your agency banner with wholesale sprint rates.">
+  <meta name="twitter:image" content="https://futuriloop.com/assets/img/services/sv-squad.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"Home","item":"https://futuriloop.com/","@type":"ListItem"},{"position":2,"name":"Partner Program","item":"https://futuriloop.com/partners.html","@type":"ListItem"}]},{"areaServed":"Worldwide","name":"Partner Program","provider":{"url":"https://futuriloop.com/","name":"Futuriloop LLC","@type":"Organization"},"description":"Partner with Futuriloop under strict NDA. Add senior B2B SaaS, ERP/DMS engineering, and 48-hour AI rescue under your agency banner with wholesale sprint rates.","@type":"Service","url":"https://futuriloop.com/partners.html"}]}</script>
+  <!-- FL-SEO-END -->
+</head>
+<body>
+  <header class="pg-header">
+    <div class="fl-x pg-header__inner">
+      <a class="pg-brand" href="index.html" aria-label="Futuriloop Home">
+        <img src="assets/logo/futuriloop-wordmark-for-light-bg.svg?v=navy0b1f33" alt="Futuriloop" width="124" height="24">
+      </a>
+      <nav class="pg-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="industries.html">Industries</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="partners.html" class="is-active" aria-current="page">Partners</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="pg-cta-pill" href="#contact">Become a Partner &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. DARK HERO + AGENCY CHAT CARD -->
+    <section class="pt-hero">
+      <div class="fl-x">
+        <span class="pt-eyebrow">White-Label CTO &amp; AI Rescue Partner for Agencies</span>
+        <h1>Sell bigger retainers to your clients.<br><span class="fl-serif" style="color:var(--lime);">We engineer &amp; rescue everything.</span></h1>
+        <p class="pt-hero__lead">
+          Plug Futuriloop behind your agency brand for custom B2B SaaS, ERP/DMS integrations, and 48-hour AI rescue
+          sprints&mdash;100% under NDA, shipped every Friday.
+        </p>
+        <div class="pt-hero__ctas">
+          <a class="btn-lime" href="#contact">Become a Partner &rarr;</a>
+          <a class="btn-white" href="#calculator">Estimate Your Earnings</a>
+        </div>
+
+        <div class="pt-chat-card">
+          <div>
+            <span class="pt-eyebrow" style="margin-bottom:8px;">For Agencies &amp; Consultants</span>
+            <h3>Never say &ldquo;no&rdquo; to a technical brief again.</h3>
+            <p>Keep the client relationship and monthly margin while our senior US-registered CTO squad delivers the software, AI, and SEO infrastructure.</p>
+            <div class="pt-chat-badges">
+              <span>&#9733; 4.9 Rated Delivery</span>
+              <span>&#10003; Strict White-Label NDA</span>
+              <span>&#10003; New Mexico, USA LLC</span>
+            </div>
+          </div>
+          <div class="pt-bubbles">
+            <div class="pt-bub pt-bub--client">&ldquo;Can your team rescue our crashing SaaS app and wire SAP inventory sync?&rdquo;</div>
+            <div class="pt-bub pt-bub--old">&ldquo;Sorry, we only do design and ads.&rdquo;</div>
+            <div class="pt-bub pt-bub--new">&ldquo;Yes &mdash; our senior engineering squad starts Monday and ships staging Friday!&rdquo;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TWO WAYS TO PARTNER -->
+    <section class="pt-programs" id="programs">
+      <div class="fl-x">
+        <div class="pt-sec-head">
+          <h2>Two ways <span class="fl-serif">to partner.</span></h2>
+          <p>Choose whether you want to keep full white-label client ownership or earn recurring commissions on warm introductions.</p>
+        </div>
+        <div class="pt-prog-grid">
+          <!-- White-Label Program -->
+          <div class="pt-prog-card pt-prog-card--wl">
+            <span class="pt-prog-badge">White-Label CTO Partner</span>
+            <h3>We build invisibly under your brand.</h3>
+            <div class="pt-stepper">
+              <div><b>01</b>You Pitch</div>
+              <div><b>02</b>We Ship Weekly</div>
+              <div><b>03</b>You Keep Margin</div>
+            </div>
+            <div class="pt-prog-cols">
+              <div class="pt-prog-box">
+                <h4>Best for you if</h4>
+                <ul>
+                  <li>&bull; You own the client relationship</li>
+                  <li>&bull; You want to add SaaS, ERP &amp; AI retainers</li>
+                  <li>&bull; You need reliable senior engineers on tap</li>
+                </ul>
+              </div>
+              <div class="pt-prog-box">
+                <h4>What you get</h4>
+                <ul>
+                  <li>&#10003; 100% white-label NDA protection</li>
+                  <li>&#10003; Direct Slack with senior architects</li>
+                  <li>&#10003; Fixed wholesale sprint pricing</li>
+                </ul>
+              </div>
+            </div>
+            <a class="btn-lime" href="#contact" style="width:100%;">Apply for White-Label &rarr;</a>
+          </div>
+
+          <!-- Referral Program -->
+          <div class="pt-prog-card">
+            <span class="pt-prog-badge pt-prog-badge--ref">Referral Partner</span>
+            <h3>Introduce a client. Earn recurring revenue.</h3>
+            <div class="pt-stepper">
+              <div><b>01</b>Warm Intro</div>
+              <div><b>02</b>We Deliver</div>
+              <div><b>03</b>Monthly Payout</div>
+            </div>
+            <div class="pt-prog-cols">
+              <div class="pt-prog-box">
+                <h4>Best for you if</h4>
+                <ul>
+                  <li>&bull; You advise founders or B2B operators</li>
+                  <li>&bull; You prefer zero delivery management</li>
+                  <li>&bull; You want a trusted CTO rescue team</li>
+                </ul>
+              </div>
+              <div class="pt-prog-box">
+                <h4>What you get</h4>
+                <ul>
+                  <li>&#10003; 10%&ndash;20% recurring partner share</li>
+                  <li>&#10003; Transparent live deal tracking</li>
+                  <li>&#10003; Zero delivery headaches</li>
+                </ul>
+              </div>
+            </div>
+            <a class="btn-navy" href="#contact" style="width:100%;">Join Referral Program &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE EARNINGS CALCULATOR -->
+    <section class="pt-calc-sec" id="calculator">
+      <div class="fl-x">
+        <div class="pt-sec-head">
+          <h2>Know what partnering <span class="fl-serif">is worth.</span></h2>
+          <p style="margin-bottom:20px;">Adjust client count and monthly retainer to estimate your annual recurring partner upside.</p>
+          <div class="pt-calc-toggle" role="tablist">
+            <button type="button" class="is-active" data-mode="whitelabel">White-Label Margin</button>
+            <button type="button" data-mode="referral">Referral Commission</button>
+          </div>
+        </div>
+
+        <div class="pt-calc-box">
+          <div class="pt-calc-left">
+            <div class="pt-slider-row">
+              <label for="calcClients"><span>Clients partnered per year</span><strong id="valClients">6 clients</strong></label>
+              <input type="range" id="calcClients" min="1" max="20" value="6">
+            </div>
+            <div class="pt-slider-row">
+              <label for="calcSpend"><span>Average client monthly retainer</span><strong id="valSpend">$8,500 / mo</strong></label>
+              <input type="range" id="calcSpend" min="3000" max="25000" step="500" value="8500">
+            </div>
+            <div class="pt-slider-row">
+              <label for="calcPct"><span id="lblPct">Your agency margin %</span><strong id="valPct">30%</strong></label>
+              <input type="range" id="calcPct" min="10" max="50" step="5" value="30">
+            </div>
+          </div>
+          <div class="pt-calc-right">
+            <span class="pt-calc-right__lbl">Estimated Recurring Earnings / Year</span>
+            <div class="pt-calc-right__val" id="calcTotal">$183,600</div>
+            <p>Zero full-time engineering payroll. Zero recruiting fees. Direct senior CTO delivery under your brand.</p>
+            <a class="btn-lime" href="#contact" style="width:fit-content;">Become a Partner &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARTNER PROMISE -->
+    <section class="pt-promise">
+      <div class="fl-x">
+        <div class="pt-sec-head" style="color:#FFF;">
+          <h2 style="color:#FFF;">Protected <span class="fl-serif" style="color:var(--lime);">in detail.</span></h2>
+          <p style="color:#CBD5E1;">Three simple rules we sign in every single partner agreement.</p>
+        </div>
+        <div class="pt-promise__grid">
+          <div class="pt-prom-card">
+            <span>01 &middot; NON-SOLICIT</span>
+            <h3>Your client, kept.</h3>
+            <p>Ironclad non-circumvention and non-solicitation clauses. We never pitch or contact your clients directly.</p>
+          </div>
+          <div class="pt-prom-card">
+            <span>02 &middot; STRICT NDA</span>
+            <h3>Our name, hidden.</h3>
+            <p>In white-label mode, we join your Slack and commits silently under your agency banner.</p>
+          </div>
+          <div class="pt-prom-card">
+            <span>03 &middot; 100% IP</span>
+            <h3>Your work, owned.</h3>
+            <p>Every repository, cloud pipeline, and AI workflow belongs 100% to your agency or client from day one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  <footer class="contact-footer" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="fl-contact-bg" aria-hidden="true">
+        <span class="fl-contact-grid"></span>
+        <span class="fl-contact-orb fl-contact-orb--one"></span>
+        <span class="fl-contact-orb fl-contact-orb--two"></span>
+      </div>
+      <canvas class="globe-canvas" id="globeCanvas" aria-hidden="true"></canvas>
+
+      <div class="page-x contact-inner">
+        <div class="eyebrow" style="justify-content:center;"><span class="eyebrow-dot"
+            aria-hidden="true"></span><span>Futuriloop Partner Program</span></div>
+        <h2 class="text-display">Let&rsquo;s Build &amp; Scale<br><span class="serif-accent"
+            style="color:var(--color-dark-accent);">Together as Partners.</span></h2>
+        <p class="text-lead text-muted-dark" style="margin-top:14px;">Ready to plug senior CTO engineering and 48-hour AI rescue straight into your agency or client roster? Drop your details for wholesale partner rates and a quick 20-minute alignment call&mdash;zero commitment.</p>
+
+        <div class="contact-glass" id="book">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div class="pill-group" role="tablist" aria-label="Choose how to start"
+              style="background:rgba(255,255,255,.1);">
+              <button class="pill-btn" type="button" role="tab" aria-selected="true" data-contact-tab="review">Free
+                3-min review</button>
+              <button class="pill-btn" type="button" role="tab" aria-selected="false" data-contact-tab="call">20-minute
+                call</button>
+            </div>
+            <span class="text-small text-muted-dark">An engineer answers · US desk hours</span>
+          </div>
+
+          <div id="pane-review">
+            <form class="contact-form fl-cform" id="reviewForm">
+              <div class="fl-rev-audit-pill" id="revAuditBadge" hidden></div>
+              <input type="hidden" id="revSite" value="">
+
+              <label class="fl-cform__field">
+                <span class="fl-cform__label">Your Name <em class="fl-cform__req">*</em></span>
+                <input class="fl-cform__input" id="revName" name="name" type="text" placeholder="Your Name" autocomplete="name" required>
+              </label>
+
+              <label class="fl-cform__field">
+                <span class="fl-cform__label">Your Email Address <em class="fl-cform__req">*</em></span>
+                <input class="fl-cform__input" id="revEmail" name="email" type="email" placeholder="Your Email Address" autocomplete="email" required>
+              </label>
+
+              <div class="fl-cform__row">
+                <div class="fl-cform__field">
+                  <label class="fl-cform__label" for="revPhone">Phone Number</label>
+                  <div class="fl-cform__phone">
+                    <div class="fl-cform__cc-wrap">
+                      <span class="fl-cform__cc-badge" id="revPhoneBadge">US</span>
+                      <select class="fl-cform__cc-select" id="revPhoneCode" aria-label="Country code">
+                        <option value="+1" data-cc="US" data-ph="(555) 234-5678" selected>+1</option>
+                        <option value="+44" data-cc="UK" data-ph="7700 900123">+44</option>
+                        <option value="+1" data-cc="CA" data-ph="(416) 555-0199">+1</option>
+                        <option value="+61" data-cc="AU" data-ph="0412 345 678">+61</option>
+                        <option value="+971" data-cc="AE" data-ph="50 123 4567">+971</option>
+                        <option value="+49" data-cc="DE" data-ph="1512 3456789">+49</option>
+                        <option value="+65" data-cc="SG" data-ph="8123 4567">+65</option>
+                        <option value="+92" data-cc="PK" data-ph="0301 2345678">+92</option>
+                      </select>
+                      <svg class="fl-cform__cc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <span class="fl-cform__phone-sep" aria-hidden="true"></span>
+                    <input class="fl-cform__phone-input" id="revPhone" name="phone" type="tel" placeholder="(555) 234-5678" autocomplete="tel-national">
+                  </div>
+                </div>
+
+                <label class="fl-cform__field">
+                  <span class="fl-cform__label">Company</span>
+                  <input class="fl-cform__input" id="revCompany" name="company" type="text" placeholder="Company (Optional)" autocomplete="organization">
+                </label>
+              </div>
+
+              <label class="fl-cform__field">
+                <span class="fl-cform__label">Tell us about your project</span>
+                <textarea class="fl-cform__textarea" id="revNote" name="message" placeholder="Tell us about your project"></textarea>
+              </label>
+
+              <label class="fl-cform__optin">
+                <input class="fl-cform__check" id="revSmsOptIn" name="sms_opt_in" type="checkbox">
+                <span class="fl-cform__optin-copy">
+                  <strong>Text me updates about my request</strong>
+                  <small>Up to six texts from Futuriloop. Message and data rates may apply. Reply STOP to stop or HELP for help. <a href="privacy.html">Privacy</a> and <a href="terms.html">Terms</a></small>
+                </span>
+              </label>
+
+              <div class="fl-cform__actions">
+                <a class="fl-cform__btn fl-cform__btn--call" href="https://calendly.com/faizanbinnaeem/20min" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                  <span>Book a Call</span>
+                </a>
+                <button class="fl-cform__btn fl-cform__btn--send" type="submit">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M17.5 2.5L9.5 10.5M17.5 2.5L12.2 17.5L9.5 10.5L2.5 7.8L17.5 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Send Message</span>
+                </button>
+              </div>
+
+              <p class="fl-cform__status" id="reviewFormStatus" hidden></p>
+              <p class="fl-cform__footnote">Send a message and we&rsquo;ll give you a quick call right after. No spam, ever.</p>
+
+              <div class="fl-cform__trust" aria-label="Verified ratings and delivery track record">
+                <span class="fl-cform__trust-pill">
+                  <svg class="fl-cform__g" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#FFFFFF"/>
+                    <path fill="#4285F4" d="M18.6 12.2c0-.5 0-1-.1-1.4H12v2.7h3.7c-.2.9-.7 1.6-1.4 2.1v1.8h2.3c1.3-1.2 2-3 2-5.2z"/>
+                    <path fill="#34A853" d="M12 19c1.9 0 3.4-.6 4.6-1.7l-2.3-1.8c-.6.4-1.4.7-2.3.7-1.8 0-3.3-1.2-3.8-2.8H5.8v1.8C7 17.5 9.3 19 12 19z"/>
+                    <path fill="#FBBC05" d="M8.2 13.4c-.1-.4-.2-.9-.2-1.4s.1-1 .2-1.4V8.8H5.8C5.3 9.8 5 10.9 5 12s.3 2.2.8 3.2l2.4-1.8z"/>
+                    <path fill="#EA4335" d="M12 7.8c1 0 1.9.3 2.6 1l2-2C15.4 5.7 13.9 5 12 5 9.3 5 7 6.5 5.8 8.8l2.4 1.8c.5-1.6 2-2.8 3.8-2.8z"/>
+                  </svg>
+                  <strong>4.9</strong>
+                  <span class="fl-cform__stars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </span>
+
+                <span class="fl-cform__trust-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#14A800"/><path d="M16.6 13.7c-1.1 0-2-.5-2.7-1.4l.4-2c.3-1.2 1-1.9 2.1-1.9 1.2 0 2.1.9 2.1 2.5 0 1.6-.8 2.8-1.9 2.8zm0-7c-1.8 0-3.2 1.1-3.8 2.9-.7-1.1-1.3-2.5-1.6-3.7H9.3v4.8c0 1.5-.7 2.5-1.9 2.5-1.2 0-1.9-1-1.9-2.5V5.9H3.6v4.9c0 2.6 1.6 4.2 3.8 4.2 2.2 0 3.7-1.6 3.7-4.2v-.9c.4.8 1 1.7 1.6 2.3l-1.1 5.2h1.9l.8-3.6c.7.4 1.5.7 2.3.7 2.2 0 3.9-1.8 3.9-4.2 0-2.5-1.7-3.6-3.9-3.6z" fill="#FFFFFF"/></svg>
+                  <strong>Upwork</strong>
+                </span>
+
+                <span class="fl-cform__trust-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#2563EB"/><path d="M15.8 8.6A4.7 4.7 0 0 0 7.5 12a4.7 4.7 0 0 0 8.5 2.7V11.8h-4.2v1.8h2.2a2.7 2.7 0 1 1-.6-3.7l1.4-1.3z" fill="#FFFFFF"/></svg>
+                  <strong>GoodFirms</strong>
+                </span>
+
+                <span class="fl-cform__trust-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FF492C"/><path d="M12.1 16.4a4.4 4.4 0 1 1 0-8.8c1.1 0 2.1.4 2.8 1.1l-1.3 1.3a2.5 2.5 0 1 0 .6 2.7h-2.1v-1.7h4.1c.1.3.1.6.1 1 0 2.6-1.8 4.4-4.2 4.4zm4.8-7.4h-2.2v-.7c0-.7.4-1.1 1.1-1.4.4-.2.6-.3.6-.6 0-.3-.2-.4-.5-.4-.3 0-.6.2-.7.5l-.9-.5c.3-.7.9-1.1 1.7-1.1 1 0 1.7.6 1.7 1.4 0 .7-.4 1.1-1.1 1.4-.4.2-.5.3-.6.5h1.8V9z" fill="#FFFFFF"/></svg>
+                  <strong>G2</strong>
+                </span>
+              </div>
+            </form>
+          </div>
+
+          <div id="pane-call" hidden>
+            <div
+              style="margin-top:18px;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--color-dark-line);">
+              <div class="shipped-item__stat">PARTNER CALL &middot; FREE &middot; WHOLESALE RATES</div>
+              <h3 class="text-title">20 minutes with the Futuriloop team</h3>
+              <p class="text-body text-muted-dark" style="margin-top:6px;">We walk through your client pipeline, white-label workflow, and wholesale sprint rates&mdash;and map out how our squad plugs in under your banner.</p>
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;">
+                <a class="btn" href="https://calendly.com/faizanbinnaeem/20min" target="_blank" rel="noopener">Open full
+                  Calendly calendar</a>
+                <a class="btn btn--ghost-dark" href="mailto:support@futuriloop.com?subject=Website%20check">Email
+                  support@futuriloop.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" style="margin-top:38px;">
+        <div class="marquee__track">
+          <span class="stack-pill"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Live in 7 Days or First Month Free</span>
+          <span class="stack-pill"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Month-to-Month · No Long Contracts</span>
+          <span class="stack-pill"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Keep Your Vendor, CRM &amp; DMS</span>
+          <span class="stack-pill"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>New Mexico LLC · US Desk Hours</span>
+          <span class="stack-pill"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>4.9&#9733; Rated Client Reviews</span>
+          <span class="stack-pill" aria-hidden="true"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Live in 7 Days or First Month Free</span>
+          <span class="stack-pill" aria-hidden="true"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Month-to-Month · No Long Contracts</span>
+          <span class="stack-pill" aria-hidden="true"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>Keep Your Vendor, CRM &amp; DMS</span>
+          <span class="stack-pill" aria-hidden="true"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>New Mexico LLC · US Desk Hours</span>
+          <span class="stack-pill" aria-hidden="true"
+            style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;"><span
+              class="stack-pill__dot"></span>4.9&#9733; Rated Client Reviews</span>
+        </div>
+      </div>
+
+      <div class="page-x footer-main">
+        <div class="fl-footer-layout">
+          <!-- Left: Signature Futuriloop Brand Action Card (Hoop Layout in Brand Colors) -->
+          <div class="fl-footer-lime-card fl-footer-brand-card">
+            <span class="fl-footer-lime-pill">Don&rsquo;t be shy, let&rsquo;s talk</span>
+            <h3 class="text-title-lg">Do you like what<br>you see?</h3>
+            <a class="fl-footer-white-btn" href="#contact" data-open-tab="review">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              <span>Start Your Project</span>
+            </a>
+            <div class="fl-footer-rating">
+              <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <strong>4.9&#9733; &middot; Verified Client Reviews</strong>
+            </div>
+
+            <div class="fl-footer-meta">
+              <span class="fl-footer-meta__head">GET IN TOUCH</span>
+              <a href="mailto:support@futuriloop.com">
+                <span class="fl-fmeta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                <span>support@futuriloop.com</span>
+              </a>
+              <a href="https://wa.me/923134633066?text=Hi%20Futuriloop%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
+                <span class="fl-fmeta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                <span>WhatsApp</span>
+              </a>
+              <div class="fl-footer-loc">
+                <span class="fl-fmeta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span>US Company &middot; Worldwide Delivery<br>Registered office: New Mexico, United States (USA)</span>
+              </div>
+            </div>
+            <div class="fl-footer-socials" aria-label="Social links">
+              <a href="https://www.facebook.com/share/1CdyaadFwH/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+              <a href="https://www.instagram.com/futuriloop?dmpr=MWlhN2xoa3VkejZiOQ==" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+              <a href="https://www.linkedin.com/company/futuriloop/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+              <a href="https://x.com/faizanbinnaeemm?s=11" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+              <a href="https://youtube.com/@faizanbinnaeem?si=Jpm3Nh0gAYoUQgp5" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Right: Structured Multi-Column Links + Case Studies Directory -->
+          <div class="fl-footer-right">
+            <img src="assets/logo/futuriloop-wordmark-for-dark-bg.svg?v=navy0b1f33" alt="Futuriloop" width="146"
+              height="25" style="margin-bottom:26px;">
+
+            <div class="fl-footer-top-cols">
+              <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                  <li><a href="software-development.html">Web &amp; Mobile Apps</a></li>
+                  <li><a href="ai-solutions.html">AI Development</a></li>
+                  <li><a href="services.html">AI Rescue &amp; Recovery</a></li>
+                  <li><a href="services.html">Resource Augmentation</a></li>
+                  <li><a href="web-ecommerce.html">Ecommerce &amp; SaaS</a></li>
+                  <li><a href="digital-marketing.html">SEO &amp; Paid Growth</a></li>
+                  <li><a href="social-media.html">Social &amp; Content</a></li>
+                  <li><a href="truck-lead-routing.html">Lead Rescue SMS</a></li>
+                  <li><a href="services.html">All Services</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Sectors</h4>
+                <ul>
+                  <li><a href="industries.html">Industrial Distributors</a></li>
+                  <li><a href="industries.html">B2B Software &amp; SaaS</a></li>
+                  <li><a href="industries.html">Freight &amp; Logistics</a></li>
+                  <li><a href="industries.html">Retail &amp; Ecommerce</a></li>
+                  <li><a href="industries.html">Real Estate &amp; Property</a></li>
+                  <li><a href="industries.html">Fitness &amp; Wellbeing</a></li>
+                  <li><a href="industries.html">All Sectors</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                  <li><a href="about.html">About &amp; Team</a></li>
+                  <li><a href="case-studies.html">All Case Studies</a></li>
+                  <li><a href="reviews.html">Client Reviews</a></li>
+                  <li><a href="blog.html">Field Notes &amp; Blog</a></li>
+                  <li><a href="partners.html">Partners</a></li>
+                  <li><a href="careers.html">Careers</a></li>
+                  <li><a href="faqs.html">FAQs</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
+                  <li><a href="privacy.html">Privacy Policy</a></li>
+                  <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fl-footer-cases">
+              <h4>Featured Case Studies</h4>
+              <div class="fl-footer-cases-grid">
+                <a href="case-study.html?id=footysquare-live-tv-sports">FootySquare Live TV</a>
+                <a href="case-study-truck-dealers.html">Commercial Truck Dealers</a>
+                <a href="case-study-chiltern-crm-seo.html">Chiltern Surface Co</a>
+                <a href="case-study.html?id=legacystream-ai-biography-platform">LegacyStream AI</a>
+                <a href="case-study.html?id=beesapp-platform-system-rebuild">BeesApp Platform Rebuild</a>
+                <a href="case-study.html?id=envision-art-ai-generator">Envision Art AI</a>
+                <a href="case-study-ai-parser.html">AI Spec Sheet Parser</a>
+                <a href="case-study.html?id=3cx-call-control-api-openai-realtime-agent">3CX Realtime Voice AI</a>
+                <a href="case-study.html?id=khayest-fashion-ecommerce-growth">Khayest Ecommerce Growth</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Futuriloop LLC &middot; Registered in New Mexico, United States (USA). All rights reserved.</span>
+        </div>
+
+        <div class="footer-watermark" aria-hidden="true">FUTURILOOP</div>
+      </div>
+    </footer>
+
+  
+
+  <script src="assets/js/main.js?v=ind2" defer></script>
+  <script src="assets/js/services-mega-nav.js?v=7" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const clients = document.getElementById("calcClients");
+      const spend = document.getElementById("calcSpend");
+      const pct = document.getElementById("calcPct");
+      const valClients = document.getElementById("valClients");
+      const valSpend = document.getElementById("valSpend");
+      const valPct = document.getElementById("valPct");
+      const lblPct = document.getElementById("lblPct");
+      const total = document.getElementById("calcTotal");
+      const modeBtns = Array.from(document.querySelectorAll(".pt-calc-toggle button"));
+
+      function update() {
+        const c = Number(clients.value);
+        const s = Number(spend.value);
+        const p = Number(pct.value);
+        valClients.textContent = c + (c === 1 ? " client" : " clients");
+        valSpend.textContent = "$" + s.toLocaleString("en-US") + " / mo";
+        valPct.textContent = p + "%";
+        const annual = Math.round(c * s * 12 * (p / 100));
+        total.textContent = "$" + annual.toLocaleString("en-US");
+      }
+
+      modeBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          modeBtns.forEach((x) => x.classList.toggle("is-active", x === b));
+          const mode = b.getAttribute("data-mode");
+          if (mode === "referral") {
+            lblPct.textContent = "Referral commission %";
+            pct.min = 10; pct.max = 25; pct.value = 15;
+          } else {
+            lblPct.textContent = "Your agency margin %";
+            pct.min = 15; pct.max = 50; pct.value = 30;
+          }
+          update();
+        });
+      });
+
+      [clients, spend, pct].forEach((el) => el.addEventListener("input", update));
+      update();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1208 @@
+/* Responsive overrides for screens that need layout, navigation, or type adjustments.
+   Keep this loaded after the page stylesheets so these rules take final precedence. */
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.page-x,
+.section-y {
+  min-width: 0;
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --gutter: clamp(20px, 4vw, 32px);
+  }
+
+  .top-strip__inner {
+    justify-content: center !important;
+  }
+
+  .top-strip__left {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .top-strip {
+    min-height: 34px;
+  }
+
+  .top-strip__inner {
+    min-height: 34px;
+    padding-block: 7px;
+  }
+
+  .top-strip__right {
+    max-width: 100%;
+  }
+
+  .top-strip__pill {
+    text-align: center;
+  }
+
+  .site-header {
+    top: 8px;
+  }
+
+  .site-header__bar {
+    gap: 10px;
+  }
+
+  .header-logo {
+    height: 42px;
+  }
+
+  .hero__title,
+  .text-display {
+    text-wrap: balance;
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero-lot-stage,
+  .hero__stage,
+  [class*="__stage"] {
+    max-width: 100%;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .top-strip {
+    font-size: 10.5px;
+  }
+
+  .top-strip__pill {
+    white-space: normal;
+  }
+
+  .header-logo {
+    padding-inline: 12px;
+  }
+
+  .header-logo img {
+    height: 21px;
+  }
+
+  .mobile-drawer__panel {
+    width: min(88vw, 390px);
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.15rem, 11vw, 3.2rem);
+  }
+
+  .hero__sub {
+    font-size: 16px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn-wrap,
+  .hero__actions .btn,
+  .hero__actions > a {
+    width: 100%;
+  }
+
+  .hero__actions .btn-wrap {
+    max-width: 100%;
+  }
+
+  .hero-lot-stage {
+    min-height: 240px;
+  }
+
+  [class*="grid"],
+  [class*="__grid"] {
+    min-width: 0;
+  }
+
+  .form-row,
+  .contact-grid,
+  .footer-grid,
+  .footer-grid-5 {
+    grid-template-columns: 1fr !important;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 14px;
+  }
+
+  .top-strip__pill {
+    gap: 6px;
+  }
+
+  .top-strip__dot {
+    flex: none;
+  }
+
+  .site-header {
+    padding-inline: 10px;
+  }
+
+  .header-logo {
+    padding-inline: 10px;
+  }
+
+  .header-logo img {
+    height: 19px;
+  }
+
+  .hero__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 12vw, 2.75rem);
+  }
+
+  .hero__micro {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section-y {
+    padding-top: clamp(56px, 18vw, 72px);
+    padding-bottom: clamp(56px, 18vw, 72px);
+  }
+
+  .text-h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-drawer__panel {
+    width: 92vw;
+  }
+}
+
+/* ==========================================================================
+   All-Screen Responsive Media Queries — Hoop Mobile Parity + Vertical Accordion
+   ========================================================================== */
+
+/* ---------- A. Hoop Interactive Mobile Parity: Floating Pill Nav + Hero Head & Floating Orbital Pills ---------- */
+@media (max-width: 960px) {
+  /* Hide top utility strip on mobile/tablet (matches Hoop Interactive clean mobile entry) */
+  .top-strip {
+    display: none !important;
+  }
+
+  /* Centered Floating Frosted-Glass Pill Mobile Navbar */
+  .site-header {
+    position: fixed !important;
+    top: 14px !important;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding-inline: 14px;
+    pointer-events: none;
+  }
+
+  .site-header__bar {
+    pointer-events: auto;
+    width: min(330px, calc(100vw - 28px));
+    height: 56px !important;
+    margin-inline: auto;
+    padding: 6px 10px 6px 14px !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(11, 31, 51, 0.08) !important;
+    box-shadow: 0 14px 34px -14px rgba(11, 31, 51, 0.24), 0 2px 6px rgba(11, 31, 51, 0.06) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .header-logo {
+    height: 44px !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .header-logo img {
+    height: 22px !important;
+    width: auto;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header-actions .btn--lime,
+  .header-actions .nav-cta {
+    display: none !important;
+  }
+
+  .nav-burger,
+  .header-search-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Hero Section — Hoop Mobile Proportions & Centered Editorial Rhythm */
+  #hero.hero--editorial {
+    overflow: clip;
+    padding-top: 96px !important;
+    padding-bottom: 36px !important;
+    text-align: center;
+  }
+
+  #hero.hero--editorial .hero__eyebrow {
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  #hero.hero--editorial .hero__title {
+    font-size: clamp(2rem, 8.6vw, 3.1rem) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.045em;
+  }
+
+  #hero.hero--editorial .hero__sub {
+    margin: 20px auto 22px !important;
+    max-width: 340px;
+    font-size: 15.5px !important;
+    line-height: 1.5;
+  }
+
+  #hero.hero--editorial .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  #hero.hero--editorial .hero__actions .btn {
+    width: 100%;
+    height: 46px !important;
+    border-radius: 9999px !important;
+    justify-content: center;
+  }
+
+  /* Hero Orbital Stage: Compact Head + 3D Gyroscope Rings + 3 Tilted Floating Pills Around Head */
+  #hero.hero--editorial .hero-orbital-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 22px;
+    padding-bottom: 12px;
+    margin-top: 14px;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  /* Keep the 3D depth-split gyroscope rings + comets + satellites LIVE on tablet & mobile */
+  #hero.hero--editorial .fl-gyro {
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 185px !important;
+    width: min(560px, 96vw) !important;
+    height: 300px !important;
+    transform: translate(-50%, -50%) !important;
+    pointer-events: none;
+  }
+
+  #hero.hero--editorial .fl-gyro--back {
+    z-index: 1 !important;
+  }
+
+  #hero.hero--editorial .hero-bust-center {
+    position: relative;
+    z-index: 2 !important;
+    order: 1;
+    width: 240px !important;
+    max-width: 240px !important;
+    margin: 0 auto 24px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
+  }
+
+  #hero.hero--editorial #heroLoopCore {
+    width: 100% !important;
+    max-width: 240px !important;
+    margin-inline: auto;
+  }
+
+  #hero.hero--editorial .fl-gyro--front {
+    z-index: 4 !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--outer {
+    width: min(500px, 94vw) !important;
+    height: min(500px, 94vw) !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--mid {
+    width: min(420px, 80vw) !important;
+    height: min(420px, 80vw) !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--inner {
+    width: min(340px, 66vw) !important;
+    height: min(340px, 66vw) !important;
+  }
+
+  /* 3 Compact Tilted Floating Glassmorphic Pills Anchored Around the Head (Hoop Mobile Style) */
+  #hero.hero--editorial .fl-orb-pill {
+    position: absolute !important;
+    z-index: 6 !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 7px 13px 7px 8px !important;
+    gap: 8px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 248, 252, 0.78) 100%) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(11, 31, 51, 0.08) !important;
+    box-shadow: 0 14px 30px -14px rgba(11, 31, 51, 0.25) !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill__icon {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 9px !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill__copy strong {
+    font-size: 12px !important;
+    line-height: 1.15;
+  }
+
+  #hero.hero--editorial .fl-orb-pill__copy span {
+    font-size: 10.5px !important;
+    line-height: 1.15;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--idea {
+    left: max(2%, calc(50% - 210px)) !important;
+    top: 44px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: rotate(-5deg) !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--scale {
+    right: max(2%, calc(50% - 215px)) !important;
+    top: 128px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: rotate(5deg) !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--code {
+    left: max(6%, calc(50% - 175px)) !important;
+    top: 266px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: rotate(-3deg) !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill.is-active {
+    border-color: rgba(198, 244, 50, 0.8) !important;
+    box-shadow: 0 16px 34px -12px rgba(11, 31, 51, 0.28), 0 0 0 2px rgba(198, 244, 50, 0.35) !important;
+  }
+
+  /* 2 Full-Width Stacked Glassmorphic Capability Cards Below Head (Hoop Mobile Style) */
+  #hero.hero--editorial .fl-tilt-card {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 5;
+    transform: none !important;
+    width: min(360px, 100%) !important;
+    max-width: 100%;
+    order: 2;
+    text-align: left;
+    padding: 18px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(11, 31, 51, 0.08) !important;
+    box-shadow: 0 14px 32px -18px rgba(11, 31, 51, 0.16) !important;
+  }
+
+  /* Centered "Let's Chat" Footer Callout at Bottom of Mobile Hero */
+  #hero.hero--editorial .hero-corner-note--left {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    position: relative !important;
+    inset: auto !important;
+    order: 3;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  #hero.hero--editorial .hero-corner-note--right {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #hero.hero--editorial .hero-bust-center,
+  #hero.hero--editorial #heroLoopCore {
+    width: 195px !important;
+    max-width: 195px !important;
+    margin-bottom: 22px;
+  }
+
+  #hero.hero--editorial .fl-gyro {
+    top: 158px !important;
+    width: 96vw !important;
+    height: 240px !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--outer {
+    width: min(350px, 93vw) !important;
+    height: min(350px, 93vw) !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--mid {
+    width: min(295px, 79vw) !important;
+    height: min(295px, 79vw) !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__tilt--inner {
+    width: min(240px, 65vw) !important;
+    height: min(240px, 65vw) !important;
+  }
+
+  #hero.hero--editorial .fl-gyro__sat {
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--idea {
+    left: 0 !important;
+    top: 34px !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--scale {
+    right: 0 !important;
+    top: 108px !important;
+  }
+
+  #hero.hero--editorial .fl-orb-pill--code {
+    left: 4% !important;
+    top: 232px !important;
+  }
+}
+
+/* ---------- B. Services Section: Same Expanding Accordion Animation — Horizontal (Desktop) & Vertical (Tablet/Mobile) ---------- */
+
+/* Ultra-Wide & Large Desktop (>= 1440px) */
+@media (min-width: 1440px) {
+  .services-acc-stage {
+    height: 560px;
+    gap: 16px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active {
+    flex: 4.8 1 0%;
+  }
+}
+
+/* Standard Laptop (1025px - 1366px) */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  .services-acc-stage {
+    height: 500px;
+    gap: 12px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel {
+    min-width: 68px;
+    flex: 0.68 1 0%;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active {
+    flex: 4.4 1 0%;
+  }
+
+  .services-acc-stage .service-card__body {
+    padding: 0 24px 24px !important;
+    min-width: 300px;
+  }
+
+  .services-acc-stage .service-card__pill {
+    margin: auto 0 10px 24px !important;
+  }
+}
+
+/* Tablet & Mobile (<= 1024px):
+   Exact Same Expanding Accordion Animation as Laptop, Oriented VERTICALLY */
+@media (max-width: 1024px) {
+  .services-acc-section .services-3d-head {
+    margin-bottom: 26px;
+  }
+
+  .services-acc-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    height: auto !important;
+    gap: 12px !important;
+    margin-top: 24px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel {
+    flex: none !important;
+    width: 100%;
+    min-width: 0;
+    height: 76px !important;
+    overflow: hidden;
+    border-radius: 22px;
+    transition:
+      height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.2s ease;
+  }
+
+  .services-acc-stage > li.svc-acc-panel:active {
+    transform: scale(0.99);
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active {
+    height: 416px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel .service-card--3d {
+    position: relative;
+    width: 100%;
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 !important;
+    border-radius: 22px !important;
+    background: #08182A !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    overflow: hidden;
+    box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.78) !important;
+    transition: border-color 0.35s ease, box-shadow 0.4s ease !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active .service-card--3d {
+    border-color: rgba(198, 244, 50, 0.78) !important;
+    box-shadow:
+      0 28px 60px -18px rgba(0, 0, 0, 0.88),
+      0 0 0 1px rgba(198, 244, 50, 0.28),
+      0 0 38px -12px rgba(198, 244, 50, 0.45) !important;
+  }
+
+  /* Animated glowing + circle on collapsed panels */
+  .services-acc-stage > li.svc-acc-panel .service-card--3d::before {
+    content: "+" !important;
+    display: flex !important;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background: rgba(198, 244, 50, 0.14);
+    border: 1px solid rgba(198, 244, 50, 0.5);
+    color: #C6F432;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active .service-card--3d::before {
+    opacity: 0;
+    transform: translateY(-50%) rotate(45deg) scale(0.7);
+  }
+
+  /* Full-bleed background media (same cinematic look as laptop accordion) */
+  .services-acc-stage .service-card__media {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    z-index: 1;
+  }
+
+  .services-acc-stage .svc-photo,
+  .services-acc-stage .svc-scene {
+    filter: brightness(0.42) saturate(0.78);
+    transform: scale(1.08);
+    transition: filter 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active .svc-photo,
+  .services-acc-stage > li.svc-acc-panel.is-active .svc-scene {
+    filter: brightness(0.88) saturate(1.08);
+    transform: scale(1.02);
+  }
+
+  /* Collapsed Horizontal Title Bar */
+  .services-acc-stage .svc-acc-rail-title {
+    display: block !important;
+    position: absolute;
+    left: 72px;
+    right: 60px;
+    top: 50%;
+    bottom: auto;
+    z-index: 4;
+    writing-mode: horizontal-tb !important;
+    transform: translateY(-50%) !important;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(238, 243, 248, 0.94);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1;
+    transition: opacity 0.22s ease;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active .svc-acc-rail-title {
+    opacity: 0;
+  }
+
+  /* Top-Left Index Badge & Top-Right Live Metric Badge */
+  .services-acc-stage .svc-bento-num {
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    padding: 5px 11px;
+    font-size: 11.5px;
+    transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active .svc-bento-num {
+    top: 16px;
+    transform: translateY(0);
+  }
+
+  .services-acc-stage .svc-bento-metric {
+    top: 16px;
+    right: 16px;
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+
+  /* Expanded Bottom Drawer */
+  .services-acc-stage .service-card__pill {
+    flex: 0 0 auto !important;
+    margin: auto 0 8px 20px !important;
+    padding: 5px 12px !important;
+    font-size: 10.5px !important;
+  }
+
+  .services-acc-stage .service-card__body {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    padding: 0 20px 20px !important;
+  }
+
+  .services-acc-stage .service-card--3d h3 {
+    font-size: 22px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .services-acc-stage .service-card--3d p {
+    font-size: 14px !important;
+    line-height: 1.52 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .services-acc-stage .service-card__foot {
+    padding-top: 12px;
+  }
+
+  .services-acc-stage .service-card__more {
+    padding: 9px 16px;
+    font-size: 13px !important;
+  }
+
+  .services-acc-stage .service-card__circle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .services-acc-section .services-foot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+}
+
+/* Mobile (<= 767px) — Trusted Partners 2-Row Stack & Compact Vertical Accordion */
+@media (max-width: 767px) {
+  .hoop-trusted-bar__inner {
+    align-items: center !important;
+    text-align: center;
+    gap: 10px !important;
+    padding-block: 10px !important;
+  }
+
+  .hoop-trusted-bar__meta {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hoop-ticker {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  .hoop-ticker__track {
+    animation-duration: 38s !important;
+  }
+
+  .services-acc-section {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+
+  .services-acc-section .services-3d-eyebrow {
+    font-size: 10.5px;
+    gap: 10px;
+  }
+
+  .services-acc-section .services-3d-line {
+    width: 28px;
+  }
+
+  .services-acc-section .services-3d-title {
+    font-size: clamp(26px, 7.2vw, 34px);
+    line-height: 1.16;
+  }
+
+  .services-acc-section .services-3d-sub {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .services-acc-stage > li.svc-acc-panel {
+    height: 70px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active {
+    height: 392px !important;
+  }
+
+  .services-acc-stage .svc-acc-rail-title {
+    left: 66px;
+    right: 56px;
+    font-size: 13.5px;
+  }
+
+  .services-acc-section .services-foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .back-to-top {
+    right: 14px !important;
+    bottom: 84px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+/* Small Mobile (<= 420px) */
+@media (max-width: 420px) {
+  .services-acc-stage > li.svc-acc-panel {
+    height: 66px !important;
+  }
+
+  .services-acc-stage > li.svc-acc-panel.is-active {
+    height: 382px !important;
+  }
+
+  .services-acc-stage .svc-bento-metric {
+    font-size: 10px;
+    padding: 4px 9px;
+    gap: 5px;
+  }
+
+  .services-acc-stage .svc-acc-rail-title {
+    left: 62px;
+    font-size: 12.5px;
+  }
+
+  .services-acc-stage .service-card--3d h3 {
+    font-size: 20px !important;
+  }
+}
+
+/* ---------- C. Why Futuriloop (#why) Orbit Animations + Zero-Overlap Pills on Mobile & Tablet ---------- */
+#why .fl-orbit-box .fl-orbit-svg {
+  display: block !important;
+}
+
+#why .fl-center-hub {
+  animation: whyHubPulse 3.2s ease-in-out infinite;
+}
+
+#why .fl-center-you {
+  animation: whyChaosPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes whyHubPulse {
+  0%, 100% {
+    box-shadow: 0 0 28px rgba(198, 244, 50, 0.28), 0 0 14px rgba(198, 244, 50, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 46px rgba(198, 244, 50, 0.55), 0 0 24px rgba(198, 244, 50, 0.5);
+  }
+}
+
+@keyframes whyChaosPulse {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(239, 68, 68, 0.45);
+  }
+}
+
+@media (max-width: 960px) {
+  #why .fl-compare-card {
+    padding: 22px 14px !important;
+  }
+
+  #why .fl-orbit-box {
+    width: min(350px, 100%) !important;
+    max-width: 350px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 8px auto 14px !important;
+  }
+
+  #why .fl-orbit-box .fl-orbit-svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #why .fl-node-chip {
+    font-size: 9px !important;
+    padding: 3.5px 7px !important;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  #why .fl-center-you {
+    width: 56px !important;
+    height: 56px !important;
+    font-size: 11.5px !important;
+  }
+
+  #why .fl-center-hub {
+    width: 78px !important;
+    height: 78px !important;
+  }
+
+  #why .fl-center-hub img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  #why .fl-center-hub span {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  #why .fl-compare-card {
+    padding: 18px 10px !important;
+  }
+
+  #why .fl-orbit-box {
+    width: 100% !important;
+    max-width: 328px !important;
+  }
+
+  #why .fl-node-chip {
+    font-size: 8.2px !important;
+    padding: 3px 6px !important;
+  }
+
+  #why .fl-center-you {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 10.5px !important;
+  }
+
+  #why .fl-center-hub {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  #why .fl-center-hub img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* ---------- D. Case Studies / Products Dual-Device Stage (Mobile Polish) ---------- */
+.fl-prod-phone img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+@media (max-width: 767px) {
+  .fl-prod-stage {
+    padding: 8px 0 14px !important;
+  }
+
+  .fl-prod-laptop {
+    border-radius: 16px !important;
+  }
+
+  .fl-prod-laptop__bar {
+    padding: 8px 12px !important;
+  }
+
+  .fl-prod-laptop__bar em {
+    font-size: 10.5px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fl-prod-phone {
+    position: relative !important;
+    inset: auto !important;
+    width: min(230px, 74%) !important;
+    aspect-ratio: 9 / 15.5 !important;
+    margin: 16px auto 0 !important;
+    padding: 8px !important;
+    border-radius: 22px !important;
+    border-width: 2px !important;
+  }
+
+  .fl-prod-phone__notch {
+    height: 8px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .fl-prod-badge {
+    display: flex !important;
+    width: fit-content;
+    max-width: 100%;
+    margin: 14px auto 0 !important;
+    padding: 7px 13px !important;
+    font-size: 11.5px !important;
+    line-height: 1.3;
+    position: relative;
+    z-index: 4;
+  }
+
+  .fl-prod-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .fl-prod-card__icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .fl-prod-card h3 {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .fl-prod-phone {
+    width: min(215px, 76%) !important;
+  }
+}
+
+/* ---------- E. Hoop Interactive Mobile UX Parity (Zero Animations Removed) ---------- */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .page-x {
+    padding-inline: 20px;
+  }
+
+  .section-y {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  /* 16px Inputs Prevent iOS Safari Auto-Zoom + Comfortable 46px Pill Tap Targets */
+  .fl-cform__input,
+  .fl-cform__phone-input,
+  .fl-cform__cc-select,
+  .fl-cform__textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .fl-cform__input,
+  .fl-cform__phone {
+    min-height: 46px !important;
+  }
+
+  /* Stacked Full-Width Pill CTAs (46px Height, 12px Gap) */
+  .fl-cform__actions,
+  .ind-hero__ctas,
+  .ssd-hero__ctas,
+  .prefooter-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .fl-cform__actions .fl-cform__btn,
+  .ind-hero__ctas a,
+  .ssd-hero__ctas a,
+  .prefooter-actions a {
+    width: 100% !important;
+    min-height: 46px !important;
+    justify-content: center !important;
+  }
+
+  /* Swipeable Horizontal Snap Carousel for #industries Bento (Hoop Mobile Pattern) */
+  .fl-sector-bento {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 14px !important;
+    padding-bottom: 10px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .fl-sector-bento::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fl-sector-bento > .fl-scard {
+    flex: 0 0 84% !important;
+    min-height: 300px !important;
+    scroll-snap-align: start !important;
+  }
+
+  .fl-sector-bento > .fl-scard-cta {
+    flex: 0 0 92% !important;
+    scroll-snap-align: start !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .fl-sector-bento > .fl-scard-cta .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Compact 2-Column Mobile Footer Directory + 88px Clearance for Floating FABs */
+  .fl-footer-top-cols {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 18px !important;
+  }
+
+  .fl-footer-cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 14px !important;
+  }
+
+  .footer-bottom {
+    padding-bottom: 88px !important;
+  }
+
+  .fl-footer-socials {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

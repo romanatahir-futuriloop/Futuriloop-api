@@ -1,0 +1,953 @@
+/* ==========================================================================
+   Futuriloop Services Page (Hoop-Inspired Architecture, Original Humanized UI)
+   Brand Palette: #0B1F33 / #0B1F33 / #0B1F33 Navy, #0B1F33 Accent, #C6F432 Lime
+   ========================================================================== */
+
+.svcp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 64px) 0 clamp(44px, 6vw, 76px);
+  background:
+    radial-gradient(ellipse 65% 45% at 78% 18%, rgba(11, 31, 51, 0.08), transparent 68%),
+    radial-gradient(ellipse 50% 40% at 15% 85%, rgba(198, 244, 50, 0.12), transparent 65%),
+    #ffffff;
+}
+
+.svcp-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.svcp-hero__title {
+  margin: 12px 0 0;
+  font-size: clamp(2.1rem, 3.6vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #0B1F33;
+}
+
+.svcp-hero__sub {
+  margin: 16px 0 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.62;
+  color: #0B1F33;
+}
+
+.svcp-hero__actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.svcp-trust-row {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 31, 51, 0.08);
+}
+
+.svcp-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0B1F33;
+}
+
+.svcp-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0B1F33;
+  box-shadow: 0 0 0 3px rgba(11, 31, 51, 0.14);
+}
+
+/* ==========================================================================
+   Editorial Architectural Infinity Loop (∞) — Hero Right Centerpiece
+   Clean Swiss/Apple craft, zero neon AI clichés, built on Futuriloop's Loop
+   ========================================================================== */
+.svcp-loop-board {
+  position: relative;
+  border-radius: 24px;
+  padding: 24px 24px 20px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 31, 51, 0.09);
+  box-shadow: 0 28px 60px -32px rgba(11, 31, 51, 0.16), 0 2px 8px rgba(11, 31, 51, 0.04);
+}
+
+.svcp-loop-board__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(11, 31, 51, 0.07);
+}
+
+.svcp-loop-board__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0B1F33;
+}
+
+.svcp-loop-board__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0B1F33;
+}
+
+.svcp-loop-board__divisions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0B1F33;
+}
+
+.svcp-loop-board__divisions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.svcp-loop-board__divisions i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.svcp-loop-canvas {
+  position: relative;
+  margin-top: 14px;
+  padding: 6px 0;
+}
+
+.svcp-infinity-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.svcp-inf-segment {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+  opacity: 0.22;
+}
+
+.svcp-inf-segment.is-active {
+  opacity: 1;
+}
+
+/* Interactive Waypoint Pins on the Infinity Loop */
+.svcp-pin {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid rgba(11, 31, 51, 0.14);
+  box-shadow: 0 10px 24px -12px rgba(11, 31, 51, 0.2);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.svcp-pin:hover {
+  transform: translateY(-2px);
+  border-color: #0B1F33;
+}
+
+.svcp-pin.is-active {
+  background: #0B1F33;
+  border-color: #0B1F33;
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(11, 31, 51, 0.38);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.svcp-pin__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E8EEF4;
+  color: #0B1F33;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.svcp-pin.is-active .svcp-pin__num {
+  background: #c6f432;
+  color: #0B1F33;
+}
+
+.svcp-pin__text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0B1F33;
+  white-space: nowrap;
+}
+
+.svcp-pin.is-active .svcp-pin__text {
+  color: #ffffff;
+}
+
+.svcp-pin--1 { left: 2%; top: 4%; }
+.svcp-pin--2 { left: 2%; bottom: 4%; }
+.svcp-pin--3 { right: 2%; top: 4%; }
+.svcp-pin--4 { right: 2%; bottom: 4%; }
+
+/* Editorial Spec Drawer Below the Loop */
+.svcp-loop-spec {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #E8EEF4;
+  border: 1px solid rgba(11, 31, 51, 0.08);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.svcp-loop-spec__kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0B1F33;
+}
+
+.svcp-loop-spec__title {
+  margin: 3px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0B1F33;
+  letter-spacing: -0.02em;
+}
+
+.svcp-loop-spec__desc {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #0B1F33;
+}
+
+.svcp-loop-spec__side {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.svcp-loop-spec__metric {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0B1F33;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.svcp-loop-spec__metric small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #0B1F33;
+  letter-spacing: 0;
+}
+
+.svcp-loop-spec__link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0B1F33;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(11, 31, 51, 0.35);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+
+.svcp-loop-spec__link:hover {
+  border-color: #0B1F33;
+}
+
+.svcp-diagram-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(198, 244, 50, 0.14);
+  color: #c6f432;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   2. Interactive Capability Explorer (Deep Midnight Navy)
+   ========================================================================== */
+.svcp-explorer {
+  background: linear-gradient(135deg, #0B1F33 0%, #0B1F33 52%, #0B1F33 100%);
+  color: #ffffff;
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+
+.svcp-explorer__controls {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.svcp-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.svcp-pill {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #E8EEF4;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.svcp-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.svcp-pill.is-active {
+  background: #c6f432;
+  border-color: #c6f432;
+  color: #0B1F33;
+  font-weight: 700;
+}
+
+.svcp-search-wrap {
+  position: relative;
+  flex: 0 1 260px;
+  min-width: 210px;
+}
+
+.svcp-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(232, 238, 244, 0.65);
+  pointer-events: none;
+}
+
+.svcp-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px 0 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 31, 51, 0.65);
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.svcp-search-input::placeholder {
+  color: rgba(232, 238, 244, 0.55);
+}
+
+.svcp-search-input:focus {
+  border-color: #c6f432;
+}
+
+.svcp-division-bar {
+  margin-top: 38px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.svcp-division-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c6f432;
+}
+
+.svcp-division-title {
+  margin: 4px 0 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.svcp-division-note {
+  font-size: 14px;
+  color: rgba(232, 238, 244, 0.8);
+  max-width: 420px;
+  text-align: right;
+}
+
+.svcp-cap-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.svcp-cap-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #0B1F33;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px -22px rgba(11, 31, 51, 0.7);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.svcp-cap-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 54px -20px rgba(11, 31, 51, 0.85), 0 0 0 2px rgba(198, 244, 50, 0.55);
+}
+
+.svcp-cap-card.is-hidden {
+  display: none;
+}
+
+.svcp-cap-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.svcp-cap-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E8EEF4 0%, #E8EEF4 100%);
+  color: #0B1F33;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.svcp-cap-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 31, 51, 0.08);
+  color: #0B1F33;
+}
+
+.svcp-cap-card h3 {
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0B1F33;
+  letter-spacing: -0.02em;
+}
+
+.svcp-cap-card p {
+  margin: 8px 0 0;
+  font-size: 13.8px;
+  line-height: 1.56;
+  color: #0B1F33;
+  flex: 1;
+}
+
+.svcp-cap-chips {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svcp-cap-chips span {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #E8EEF4;
+  color: #0B1F33;
+}
+
+.svcp-cap-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(11, 31, 51, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0B1F33;
+}
+
+.svcp-cap-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #E8EEF4;
+  color: #0B1F33;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.svcp-cap-card:hover .svcp-cap-arrow {
+  background: #0B1F33;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.svcp-empty-state {
+  display: none;
+  margin-top: 28px;
+  padding: 36px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  color: rgba(232, 238, 244, 0.85);
+}
+
+.svcp-empty-state.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   3. Interactive One-Team vs Two-Vendor Comparison
+   ========================================================================== */
+.svcp-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.svcp-toggle-group {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #eef2f7;
+  border: 1px solid rgba(11, 31, 51, 0.08);
+}
+
+.svcp-toggle-btn {
+  border: 0;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0B1F33;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.svcp-toggle-btn.is-active {
+  background: #0B1F33;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(11, 31, 51, 0.4);
+}
+
+.svcp-compare-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.svcp-compare-card {
+  border-radius: 22px;
+  padding: 28px;
+}
+
+.svcp-compare-card--old {
+  background: #E8EEF4;
+  border: 1px solid rgba(11, 31, 51, 0.09);
+}
+
+.svcp-compare-card--new {
+  background: linear-gradient(145deg, #0B1F33 0%, #0B1F33 55%, #0B1F33 100%);
+  color: #ffffff;
+  border: 1px solid rgba(198, 244, 50, 0.35);
+  box-shadow: 0 28px 54px -24px rgba(11, 31, 51, 0.45);
+}
+
+.svcp-compare-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.svcp-compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.svcp-compare-metric {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(11, 31, 51, 0.2);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.svcp-compare-metric strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   4. Interactive Scope & Squad Estimator
+   ========================================================================== */
+.svcp-estimator {
+  background: #E8EEF4;
+  padding: clamp(56px, 7vw, 88px) 0;
+}
+
+.svcp-estimator__box {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 24px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(11, 31, 51, 0.08);
+  box-shadow: 0 20px 50px -28px rgba(11, 31, 51, 0.22);
+}
+
+.svcp-est-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0B1F33;
+  margin-bottom: 12px;
+}
+
+.svcp-est-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.svcp-est-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(11, 31, 51, 0.1);
+  background: #E8EEF4;
+  color: #0B1F33;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.svcp-est-opt:hover {
+  border-color: #0B1F33;
+  background: #E8EEF4;
+}
+
+.svcp-est-opt.is-selected {
+  border-color: #0B1F33;
+  background: #0B1F33;
+  color: #ffffff;
+}
+
+.svcp-est-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex: none;
+}
+
+.svcp-stage-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.svcp-stage-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(11, 31, 51, 0.12);
+  background: #ffffff;
+  color: #0B1F33;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.svcp-stage-btn.is-active {
+  background: #0B1F33;
+  border-color: #0B1F33;
+  color: #c6f432;
+}
+
+.svcp-est-result {
+  border-radius: 20px;
+  padding: 24px;
+  background: linear-gradient(145deg, #0B1F33 0%, #0B1F33 55%, #0B1F33 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.svcp-est-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.svcp-est-stat span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(232, 238, 244, 0.72);
+}
+
+.svcp-est-stat strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   5. Humanized 4-Stage Rhythm + Stack Grid
+   ========================================================================== */
+.svcp-rhythm {
+  background: linear-gradient(135deg, #0B1F33 0%, #0B1F33 52%, #0B1F33 100%);
+  color: #ffffff;
+  padding: clamp(56px, 7vw, 88px) 0;
+}
+
+.svcp-rhythm-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.svcp-rhythm-step {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.svcp-rhythm-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 244, 50, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.svcp-rhythm-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c6f432;
+}
+
+.svcp-rhythm-step h3 {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.svcp-rhythm-step p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(232, 238, 244, 0.8);
+}
+
+.svcp-stack-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.svcp-stack-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: #E8EEF4;
+  border: 1px solid rgba(11, 31, 51, 0.08);
+}
+
+.svcp-stack-card h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0B1F33;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.svcp-stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.svcp-stack-tags span {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 31, 51, 0.08);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0B1F33;
+}
+
+@keyframes svcpDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes svcpPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.25);
+  }
+}
+
+@media (max-width: 1024px) {
+  .svcp-hero__grid,
+  .svcp-estimator__box,
+  .svcp-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svcp-cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svcp-rhythm-grid,
+  .svcp-stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svcp-division-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .svcp-division-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .svcp-cap-grid,
+  .svcp-rhythm-grid,
+  .svcp-stack-grid,
+  .svcp-est-options {
+    grid-template-columns: 1fr;
+  }
+
+  .svcp-pin {
+    position: static;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .svcp-loop-canvas {
+    display: grid;
+    gap: 8px;
+  }
+
+  .svcp-loop-spec {
+    grid-template-columns: 1fr;
+  }
+
+  .svcp-loop-spec__side {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

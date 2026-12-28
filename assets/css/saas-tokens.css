@@ -1,0 +1,46 @@
+/* ==========================================================================
+   futuriloop — Unified 4-Color SaaS Design Tokens
+   Midnight Navy #0B1F33 · Electric Lime #C6F432 · Mist #E8EEF4 · White #FFFFFF
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Surface & Background */
+  --bg-page: #E8EEF4;
+  --bg-white: #FFFFFF;
+  --bg-navy-footer: #0B1F33;
+
+  /* Typography Colors */
+  --ink-navy: #0B1F33;
+  --ink-slate: rgba(11, 31, 51, 0.74);
+  --ink-muted: rgba(11, 31, 51, 0.56);
+
+  /* Brand Accents */
+  --blue-from: #0B1F33;
+  --blue-to: #0B1F33;
+  --blue-btn: #C6F432;
+  --coral: #C6F432;
+  --coral-hover: #C6F432;
+  --coral-soft: rgba(198, 244, 50, 0.18);
+  --lavender: #E8EEF4;
+  --ok-green: #C6F432;
+  --err-red: #dc2626;
+
+  /* Borders & Shadows */
+  --border-card: rgba(11, 31, 51, 0.08);
+  --shadow-card: 0 8px 30px rgba(11, 31, 51, 0.06);
+  --shadow-card-hover: 0 18px 44px rgba(11, 31, 51, 0.12);
+  --shadow-coral: 0 12px 26px -8px rgba(198, 244, 50, 0.42);
+  --shadow-blue: 0 12px 26px -8px rgba(11, 31, 51, 0.28);
+
+  /* Radii & Spacing */
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 3.5vw, 2.5rem);
+  --section-pad: clamp(4.5rem, 6.5vw, 7rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

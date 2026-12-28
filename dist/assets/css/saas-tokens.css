@@ -1,0 +1,45 @@
+/* ==========================================================================
+   futuriloop — Clean Futuristic SaaS-Agency Design Tokens
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Surface & Background */
+  --bg-page: #f8fafc;
+  --bg-white: #ffffff;
+  --bg-navy-footer: #0b1220;
+
+  /* Typography Colors */
+  --ink-navy: #0f172a;
+  --ink-slate: #475569;
+  --ink-muted: #64748b;
+
+  /* Brand Accents */
+  --blue-from: #0b7bc4;
+  --blue-to: #1e9be8;
+  --blue-btn: #1a8fe3;
+  --coral: #ff5a2c;
+  --coral-hover: #f24a1b;
+  --coral-soft: rgba(255, 90, 44, 0.12);
+  --lavender: #a78bfa;
+  --ok-green: #16a34a;
+  --err-red: #dc2626;
+
+  /* Borders & Shadows */
+  --border-card: rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 8px 30px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 18px 44px rgba(15, 23, 42, 0.11);
+  --shadow-coral: 0 12px 26px -8px rgba(255, 90, 44, 0.45);
+  --shadow-blue: 0 12px 26px -8px rgba(26, 143, 227, 0.4);
+
+  /* Radii & Spacing */
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 3.5vw, 2.5rem);
+  --section-pad: clamp(4.5rem, 6.5vw, 7rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

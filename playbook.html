@@ -1,0 +1,1954 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering &amp; AI Rescue Playbook | Futuriloop</title>
+  <meta name="description"
+    content="Concise field notes from Futuriloop's CTO Partner and AI Rescue engineering team.">
+  <meta name="theme-color" content="#0B1F33">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/futuriloop-symbol-lime.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,400;1,500&family=Onest:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/tokens.css?v=navy0b1f33">
+  <link rel="stylesheet" href="assets/css/base.css?v=walogo2">
+  <link rel="stylesheet" href="assets/css/nav.css?v=navy0b1f33">
+  <link rel="stylesheet" href="assets/css/sections.css?v=footer1">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=mob2">
+
+  <style>
+    /* ==========================================================================
+       Futuriloop Editorial Playbook Page (Hoop Interactive Editorial Parity)
+       ========================================================================== */
+    body.pb-page {
+      background: #FFFFFF;
+      color: #0B1F33;
+    }
+
+    /* Clean Floating Pill Navbar */
+    .pb-header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .pb-header__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: auto;
+    }
+
+    .pb-header .header-logo {
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(11, 31, 51, 0.08);
+      box-shadow: 0 12px 28px -12px rgba(11, 31, 51, 0.25);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pb-header .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(11, 31, 51, 0.08);
+      box-shadow: 0 12px 28px -12px rgba(11, 31, 51, 0.25);
+    }
+
+    .pb-header .nav-pill__link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .pb-header .nav-pill__link:hover,
+    .pb-header .nav-pill__link.is-active {
+      color: #0B1F33;
+      font-weight: 700;
+    }
+
+    .pb-header .nav-pill__link.is-active::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #C6F432;
+      border: 1.5px solid #0B1F33;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .pb-header__cta {
+      display: inline-flex;
+      align-items: center;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #C6F432;
+      color: #061220;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 26px -10px rgba(198, 244, 50, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pb-header__cta:hover {
+      background: #D7FF54;
+      transform: translateY(-1px);
+    }
+
+    .pb-header__back-mob {
+      display: none;
+    }
+
+    /* 1. Full-Viewport Dark Editorial Hero (Hoop Parity) */
+    .pb-hero {
+      position: relative;
+      min-height: min(88vh, 700px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 0 84px;
+      overflow: hidden;
+      background: #071422;
+      color: #FFFFFF;
+    }
+
+    .pb-hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .pb-hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: blur(6px) saturate(0.95);
+      transform: scale(1.08);
+    }
+
+    .pb-hero__bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 20, 34, 0.65) 0%, rgba(11, 31, 51, 0.88) 65%, #071422 100%);
+    }
+
+    .pb-hero__inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .pb-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.65);
+      margin-bottom: 22px;
+    }
+
+    .pb-crumb a {
+      color: rgba(226, 232, 240, 0.85);
+      text-decoration: none;
+    }
+
+    .pb-crumb a:hover {
+      color: #C6F432;
+    }
+
+    .pb-meta-line {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C6F432;
+      margin-bottom: 18px;
+    }
+
+    .pb-hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 56px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .pb-hero__sub {
+      margin: 22px auto 0;
+      max-width: 620px;
+      font-size: 17.5px;
+      line-height: 1.6;
+      color: rgba(226, 232, 240, 0.82);
+    }
+
+    .pb-author {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .pb-author__mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 50%;
+      background: #0B1F33;
+      border: 1.5px solid rgba(198, 244, 50, 0.55);
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pb-author__mark img {
+      width: 28px;
+      height: 28px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .pb-author strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .pb-author > div > span {
+      display: block;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.65);
+      line-height: 1.25;
+    }
+
+    .pb-scroll-cue {
+      margin-top: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 15px;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .pb-scroll-cue:hover {
+      transform: translateY(3px);
+      border-color: #C6F432;
+      color: #C6F432;
+    }
+
+    /* 2. Clean Two-Column Article Body + Sticky TOC (Hoop Editorial Rhythm) */
+    .pb-body-sec {
+      background: #FFFFFF;
+      padding: clamp(64px, 7vw, 96px) 0;
+    }
+
+    .pb-grid {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 660px);
+      justify-content: center;
+      gap: clamp(40px, 6vw, 84px);
+      align-items: start;
+    }
+
+    /* Minimal White Sticky TOC Card */
+    .pb-toc {
+      position: sticky;
+      top: 108px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+    }
+
+    .pb-toc__title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-bottom: 14px;
+    }
+
+    .pb-toc__list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 14px;
+      border-left: 1.5px solid #E5E7EB;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pb-toc__list a {
+      position: relative;
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #64748B;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .pb-toc__list a:hover {
+      color: #0B1F33;
+    }
+
+    .pb-toc__list a.is-active {
+      color: #0B1F33;
+      font-weight: 700;
+    }
+
+    .pb-toc__list a.is-active::before {
+      content: "";
+      position: absolute;
+      left: -15.5px;
+      top: 2px;
+      bottom: 2px;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #0B1F33;
+    }
+
+    /* Main Prose Column */
+    .pb-prose {
+      min-width: 0;
+    }
+
+    /* Understated Light-Mist Inline CTA (Exact Hoop Style) */
+    .pb-inline-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: #F4F7FA;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 44px;
+    }
+
+    .pb-inline-cta span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+
+    .pb-inline-cta strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0B1F33;
+    }
+
+    .pb-inline-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #0B1F33;
+      color: #C6F432 !important;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pb-inline-cta__btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .pb-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 108px;
+    }
+
+    .pb-section h2 {
+      margin: 0 0 16px;
+      font-size: clamp(23px, 2.6vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: #0B1F33;
+    }
+
+    .pb-section p {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.78;
+      color: #374151;
+    }
+
+    .pb-section ul {
+      margin: 16px 0 22px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pb-section li {
+      font-size: 16px;
+      line-height: 1.66;
+      color: #1F2937;
+    }
+
+    /* Clean Architectural Table (Light Header, Hairline Borders) */
+    .pb-table-wrap {
+      margin: 26px 0;
+      border-radius: 14px;
+      border: 1px solid #E5E7EB;
+      overflow-x: auto;
+    }
+
+    .pb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    .pb-table th {
+      background: #F8FAFC;
+      color: #0B1F33;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .pb-table td {
+      padding: 13px 16px;
+      border-top: 1px solid #F1F5F9;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .pb-table td:last-child {
+      color: #0B1F33;
+      font-weight: 600;
+    }
+
+    /* Serif-Italic Blockquote with Clean Left Bar (Exact Hoop Style) */
+    .pb-blockquote {
+      margin: 32px 0;
+      padding: 6px 0 6px 24px;
+      border-left: 3px solid #0B1F33;
+      font-family: "Alegreya", Georgia, serif;
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.48;
+      color: #0B1F33;
+    }
+
+    /* End-of-Article Outlined White Card */
+    .pb-end-cta {
+      margin-top: 48px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pb-end-cta strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0B1F33;
+      margin-bottom: 4px;
+    }
+
+    .pb-end-cta p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #64748B;
+    }
+
+    .pb-end-cta__links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pb-end-cta__links a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0B1F33;
+      text-decoration: none;
+      border-bottom: 2px solid #C6F432;
+      padding-bottom: 2px;
+    }
+
+    /* 3. Post-Article Editorial Wrap-Up (Pull-Quote, 2x2 Takeaways, Tags, Keep Reading) */
+    .pb-wrapup {
+      background: #FFFFFF;
+      padding: 16px 0 clamp(72px, 8vw, 108px);
+    }
+
+    .pb-wrapup__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .pb-pullquote {
+      background: #0B1F33;
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: clamp(36px, 5vw, 60px);
+      margin: 0 0 56px;
+    }
+
+    .pb-pullquote__mark {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      line-height: 0.8;
+      color: #C6F432;
+      margin-bottom: 16px;
+    }
+
+    .pb-pullquote p {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .pb-pullquote footer {
+      margin-top: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.72);
+    }
+
+    .pb-takeaways-head {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-bottom: 18px;
+    }
+
+    .pb-takeaways {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+
+    .pb-takeaway {
+      background: #F4F7FA;
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+
+    .pb-takeaway__num {
+      font-size: 11px;
+      font-weight: 800;
+      color: #94A3B8;
+      letter-spacing: 0.1em;
+    }
+
+    .pb-takeaway strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      color: #0B1F33;
+      margin: 6px 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .pb-takeaway p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #475569;
+    }
+
+    .pb-tags-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 0;
+      border-top: 1px solid #E5E7EB;
+      border-bottom: 1px solid #E5E7EB;
+      margin-bottom: 60px;
+    }
+
+    .pb-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pb-tags-list span {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #F4F7FA;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .pb-related-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .pb-related-head h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0B1F33;
+    }
+
+    .pb-related-head a {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0B1F33;
+      text-decoration: none;
+    }
+
+    .pb-related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pb-rel-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pb-rel-card:hover {
+      transform: translateY(-4px);
+      border-color: #CBD5E1;
+      box-shadow: 0 22px 44px -26px rgba(11, 31, 51, 0.22);
+    }
+
+    .pb-rel-card__media {
+      aspect-ratio: 16 / 10;
+      background: #0B1F33;
+      overflow: hidden;
+    }
+
+    .pb-rel-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .pb-rel-card:hover .pb-rel-card__media img {
+      transform: scale(1.04);
+    }
+
+    .pb-rel-card__body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .pb-rel-card__cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+
+    .pb-rel-card h3 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #0B1F33;
+    }
+
+    .pb-rel-card__foot {
+      margin-top: auto;
+      font-size: 12.5px;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       INLINE BRANDED EDITORIAL GRAPHICS (Hoop-Parity Visual System)
+       ===================================================================== */
+    .pb-graphic {
+      position: relative;
+      margin: 28px 0 32px;
+      padding: 26px 26px 22px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 96% 8%, rgba(198, 244, 50, 0.22), transparent 36%),
+        radial-gradient(circle at 4% 96%, rgba(11, 31, 51, 0.05), transparent 34%),
+        #FFFFFF;
+      border: 1px solid #DDE5EE;
+      box-shadow: 0 22px 48px -32px rgba(11, 31, 51, 0.22);
+      overflow: hidden;
+    }
+
+    .pb-graphic__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pb-graphic__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0B1F33;
+      letter-spacing: -0.02em;
+    }
+
+    .pb-graphic__brand img {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .pb-graphic__kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #475569;
+      background: #F1F5F9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pb-graphic__title {
+      margin: 0 0 20px;
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: #0B1F33;
+    }
+
+    .pb-graphic__hl {
+      display: inline-block;
+      background: #C6F432;
+      color: #0B1F33;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-left: 2px;
+    }
+
+    .pb-graphic__cap {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: #64748B;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* 1. Compare Graphic (Before vs After) */
+    .pb-g-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .pb-g-col {
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pb-g-col--bad {
+      background: #FFF7F7;
+      border: 1px solid #FECACA;
+    }
+
+    .pb-g-col--good {
+      background: #0B1F33;
+      border: 1px solid rgba(198, 244, 50, 0.45);
+      color: #FFFFFF;
+    }
+
+    .pb-g-col__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pb-g-col__head strong {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .pb-g-col--bad .pb-g-col__head strong { color: #991B1B; }
+    .pb-g-col--good .pb-g-col__head strong { color: #FFFFFF; }
+
+    .pb-g-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pb-g-pill--bad { background: #FEE2E2; color: #B91C1C; }
+    .pb-g-pill--good { background: #C6F432; color: #0B1F33; }
+
+    .pb-g-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .pb-g-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.42;
+      margin: 0;
+    }
+
+    .pb-g-col--bad .pb-g-list li { color: #475569; }
+    .pb-g-col--good .pb-g-list li { color: #E8EEF4; }
+
+    .pb-g-ico-bad,
+    .pb-g-ico-good {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex: none;
+      margin-top: 1px;
+    }
+
+    .pb-g-ico-bad { background: #FEE2E2; color: #DC2626; }
+    .pb-g-ico-good { background: rgba(198, 244, 50, 0.2); color: #C6F432; }
+
+    .pb-g-arrow {
+      align-self: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #C6F432;
+      color: #0B1F33;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 8px 18px rgba(198, 244, 50, 0.35);
+    }
+
+    /* 2. 4-Step Flow Graphic */
+    .pb-g-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pb-g-step {
+      position: relative;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 15px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pb-g-step__tag {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0B1F33;
+      background: #C6F432;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .pb-g-step__ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #0B1F33;
+      color: #C6F432;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pb-g-step__ico svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pb-g-step strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0B1F33;
+      line-height: 1.25;
+    }
+
+    .pb-g-step p {
+      margin: 0 !important;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      color: #475569 !important;
+    }
+
+    /* 3. 2x2 Quadrant Matrix Graphic */
+    .pb-g-quad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pb-g-qcard {
+      background: #F8FAFC;
+      border: 1.5px solid #DDE5EE;
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pb-g-qcard:hover {
+      border-color: #C6F432;
+      transform: translateY(-2px);
+    }
+
+    .pb-g-qcard__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pb-g-qcard__tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0B1F33;
+      background: #C6F432;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pb-g-qcard strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0B1F33;
+    }
+
+    .pb-g-qcard p {
+      margin: 0 !important;
+      font-size: 13px !important;
+      line-height: 1.48 !important;
+      color: #475569 !important;
+    }
+
+    /* 4. Growth Funnel + KPI Graphic */
+    .pb-g-funnel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .pb-g-funnel {
+      display: grid;
+      gap: 9px;
+    }
+
+    .pb-g-fstage {
+      margin-inline: auto;
+      background: linear-gradient(90deg, #0B1F33 0%, #163554 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(198, 244, 50, 0.24);
+    }
+
+    .pb-g-fstage:last-child {
+      background: #C6F432;
+      color: #0B1F33;
+      border-color: #C6F432;
+    }
+
+    .pb-g-fstage span {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pb-g-fstage strong {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pb-g-kpis {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pb-g-kpi {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .pb-g-kpi strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0B1F33;
+      letter-spacing: -0.03em;
+    }
+
+    .pb-g-kpi span {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .pb-g-callout {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(198, 244, 50, 0.2);
+      border: 1px solid rgba(11, 31, 51, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0B1F33;
+      line-height: 1.4;
+    }
+
+    /* 5. Architecture / Traffic Router Diagram */
+    .pb-g-arch {
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .pb-g-node {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      padding: 13px 18px;
+      text-align: center;
+    }
+
+    .pb-g-node--src {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #0B1F33;
+    }
+
+    .pb-g-node--hub {
+      background: #0B1F33;
+      border: 2px solid #C6F432;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -12px rgba(11, 31, 51, 0.45);
+    }
+
+    .pb-g-node strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .pb-g-node span {
+      display: block;
+      font-size: 12px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .pb-g-connector {
+      width: 2px;
+      height: 18px;
+      background: #C6F432;
+      position: relative;
+    }
+
+    .pb-g-connector::after {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #C6F432;
+      color: #0B1F33;
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .pb-g-targets {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pb-g-target {
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .pb-g-target--muted {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      color: #475569;
+    }
+
+    .pb-g-target--lime {
+      background: #C6F432;
+      border: 1px solid #B5E126;
+      color: #0B1F33;
+    }
+
+    .pb-g-target--navy {
+      background: #0B1F33;
+      border: 1px solid rgba(198, 244, 50, 0.35);
+      color: #FFFFFF;
+    }
+
+    .pb-g-target strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .pb-g-target span {
+      display: block;
+      font-size: 11.5px;
+      margin-top: 4px;
+      opacity: 0.85;
+      line-height: 1.38;
+    }
+
+    /* Editorial Checklist */
+    .pb-checklist {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 18px 0 24px !important;
+      display: grid;
+      gap: 10px;
+    }
+
+    .pb-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #1E293B;
+      margin: 0 !important;
+    }
+
+    .pb-checklist__box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #0B1F33;
+      color: #C6F432;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      margin-top: 2px;
+    }
+
+    /* Interactive Ask Futuriloop FAQ Widget (Hoop Parity) */
+    .pb-faq-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 36px;
+      align-items: start;
+      margin: 56px 0 64px;
+      padding-top: 48px;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .pb-faq-left__eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0B1F33;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pb-faq-left__eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C6F432;
+      box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.35);
+    }
+
+    .pb-faq-left h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #0B1F33;
+    }
+
+    .pb-faq-left h2 em {
+      font-family: "Alegreya", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .pb-faq-left p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .pb-faq-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 22px 48px -32px rgba(11, 31, 51, 0.18);
+    }
+
+    .pb-faq-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #F1F5F9;
+      margin-bottom: 18px;
+    }
+
+    .pb-faq-card__ava {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0B1F33;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .pb-faq-card__ava img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .pb-faq-card__head strong {
+      display: block;
+      font-size: 14.5px;
+      color: #0B1F33;
+    }
+
+    .pb-faq-card__head span {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .pb-faq-chat {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pb-faq-q {
+      justify-self: end;
+      max-width: 88%;
+      background: #0B1F33;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 16px 16px 4px 16px;
+      line-height: 1.45;
+    }
+
+    .pb-faq-a {
+      justify-self: start;
+      max-width: 92%;
+      background: #F1F5F9;
+      color: #1E293B;
+      font-size: 14px;
+      padding: 13px 16px;
+      border-radius: 16px 16px 16px 4px;
+      line-height: 1.55;
+    }
+
+    .pb-faq-pills-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-bottom: 10px;
+    }
+
+    .pb-faq-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pb-faq-pill {
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #0B1F33;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pb-faq-pill:hover,
+    .pb-faq-pill[aria-pressed="true"] {
+      background: #C6F432;
+      border-color: #0B1F33;
+      color: #0B1F33;
+      font-weight: 700;
+    }
+
+    .pb-faq-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .pb-faq-foot a {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #0B1F33;
+      color: #C6F432;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .pb-faq-foot a:hover {
+      background: #143252;
+    }
+
+    /* Footer */
+    .pb-footer {
+      background: #0B1F33;
+      color: #E8EEF4;
+      padding: 52px 0;
+    }
+
+    @media (max-width: 960px) {
+      .pb-header .nav-pill,
+      .pb-header__cta {
+        display: none;
+      }
+      .pb-g-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pb-faq-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pb-graphic {
+        padding: 18px 16px 16px;
+      }
+      .pb-g-compare,
+      .pb-g-steps,
+      .pb-g-quad,
+      .pb-g-funnel-grid,
+      .pb-g-targets {
+        grid-template-columns: 1fr;
+      }
+      .pb-g-arrow {
+        transform: rotate(90deg);
+        margin-inline: auto;
+      }
+      .pb-g-fstage {
+        width: 100% !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+
+      .pb-header__bar {
+        width: min(330px, calc(100vw - 28px));
+        height: 54px;
+        margin-inline: auto;
+        padding: 5px 10px 5px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 12px 28px -12px rgba(11, 31, 51, 0.28);
+      }
+
+      .pb-header .header-logo {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        height: 40px;
+      }
+
+      .pb-header__back-mob {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #0B1F33;
+        color: #C6F432;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .pb-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .pb-toc {
+        position: static;
+      }
+
+      .pb-related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pb-hero {
+        min-height: auto;
+        padding: 112px 0 56px;
+      }
+
+      .pb-hero__sub {
+        font-size: 15.5px;
+      }
+
+      .pb-takeaways {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style id="flNoNavFlash">header.site-header,header.ab-header,header.sv-header,header.pg-header{visibility:hidden;height:68px;overflow:hidden}</style>
+  <!-- FL-SEO-START -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://futuriloop.com/playbook.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Futuriloop">
+  <meta property="og:title" content="Engineering &amp; AI Rescue Playbook | Futuriloop">
+  <meta property="og:description" content="Concise field notes from Futuriloop's CTO Partner and AI Rescue engineering team.">
+  <meta property="og:url" content="https://futuriloop.com/playbook.html">
+  <meta property="og:image" content="https://futuriloop.com/assets/img/hero-centerpiece.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@faizanbinnaeemm">
+  <meta name="twitter:title" content="Engineering &amp; AI Rescue Playbook | Futuriloop">
+  <meta name="twitter:description" content="Concise field notes from Futuriloop's CTO Partner and AI Rescue engineering team.">
+  <meta name="twitter:image" content="https://futuriloop.com/assets/img/hero-centerpiece.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"Home","item":"https://futuriloop.com/","@type":"ListItem"},{"position":2,"name":"Playbook","item":"https://futuriloop.com/playbook.html","@type":"ListItem"}]},{"url":"https://futuriloop.com/playbook.html","description":"Concise field notes from Futuriloop\u0027s CTO Partner and AI Rescue engineering team.","name":"Engineering \u0026amp; AI Rescue Playbook | Futuriloop","isPartOf":{"url":"https://futuriloop.com/","name":"Futuriloop","@type":"WebSite"},"@type":"WebPage"}]}</script>
+  <!-- FL-SEO-END -->
+</head>
+
+<body class="pb-page">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Floating Pill Navigation -->
+  <header class="pb-header" id="siteHeader">
+    <div class="page-x pb-header__bar">
+      <a class="header-logo" href="index.html" aria-label="Futuriloop home">
+        <img src="assets/logo/futuriloop-wordmark-for-light-bg.svg" alt="Futuriloop" width="128" height="26">
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary">
+        <a class="nav-pill__link" href="index.html">Home</a>
+        <a class="nav-pill__link" href="about.html">About</a>
+        <a class="nav-pill__link" href="services.html">Services</a>
+        <a class="nav-pill__link" href="case-studies.html">Case Studies</a>
+        <a class="nav-pill__link is-active" href="blog.html">Playbooks</a>
+        <a class="nav-pill__link" href="contact.html">Contact</a>
+      </nav>
+
+      <a class="pb-header__cta" href="https://calendly.com/faizanbinnaeem/20min" target="_blank" rel="noopener">Start Your Project</a>
+      <a class="pb-header__back-mob" href="index.html#blog">&larr; Back</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Full-Viewport Dark Editorial Hero -->
+    <section class="pb-hero">
+      <div class="pb-hero__bg" aria-hidden="true">
+        <img id="pbHeroImg" src="assets/img/cases/legacystream-author-dashboard.webp" alt="">
+      </div>
+      <div class="page-x pb-hero__inner">
+        <nav class="pb-crumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <a href="blog.html">Playbooks</a>
+        </nav>
+        <span class="pb-meta-line" id="pbMeta">CTO PARTNER &middot; AUG 2026 &middot; 4 MIN READ</span>
+        <h1 id="pbTitle">Loading Playbook&hellip;</h1>
+        <p class="pb-hero__sub" id="pbSubtitle"></p>
+
+        <div class="pb-author">
+          <span class="pb-author__mark" aria-hidden="true">
+            <img src="assets/logo/futuriloop-symbol-lime.svg" alt="">
+          </span>
+          <div>
+            <strong id="pbAuthor">Futuriloop Engineering</strong>
+            <span id="pbAuthorRole">CTO Partner &amp; AI Rescue Team</span>
+          </div>
+        </div>
+
+        <div>
+          <a class="pb-scroll-cue" href="#pbArticleBody" aria-label="Scroll to article">&darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Two-Column Editorial Article Body + Sticky TOC -->
+    <section class="pb-body-sec" id="pbArticleBody">
+      <div class="page-x">
+        <div class="pb-grid">
+          <aside class="pb-toc" aria-label="On this page">
+            <div class="pb-toc__title">On This Page</div>
+            <ul class="pb-toc__list" id="pbTocList"></ul>
+          </aside>
+
+          <article class="pb-prose">
+            <div class="pb-inline-cta">
+              <div>
+                <span>Need this done right?</span>
+                <strong>Plug Futuriloop in as your CTO partner or AI rescue squad.</strong>
+              </div>
+              <a class="pb-inline-cta__btn" href="https://calendly.com/faizanbinnaeem/20min" target="_blank" rel="noopener">Start Your Project &rarr;</a>
+            </div>
+
+            <div id="pbSections"></div>
+
+            <div class="pb-end-cta">
+              <div>
+                <strong>Want to know what&rsquo;s slowing down your stack?</strong>
+                <p>Run a free live trace on your website or review the shipped system behind this note.</p>
+              </div>
+              <div class="pb-end-cta__links">
+                <a href="index.html#process">Free website trace &rarr;</a>
+                <a id="pbCaseLink" href="case-studies.html">View case study &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Post-Article Editorial Wrap-Up -->
+    <section class="pb-wrapup">
+      <div class="page-x pb-wrapup__inner">
+        <blockquote class="pb-pullquote">
+          <div class="pb-pullquote__mark" aria-hidden="true">&ldquo;</div>
+          <p id="pbPullQuote"></p>
+          <footer>Futuriloop &mdash; CTO Partner &amp; AI Rescue Team</footer>
+        </blockquote>
+
+        <div class="pb-takeaways-head">Key Takeaways</div>
+        <div class="pb-takeaways" id="pbTakeaways"></div>
+
+        <div class="pb-tags-strip">
+          <div style="font-size:12.5px;font-weight:700;color:#64748B;letter-spacing:0.06em;">
+            WRITTEN BY <strong style="color:#0B1F33;" id="pbWrittenBy">Futuriloop Engineering</strong>
+          </div>
+          <div class="pb-tags-list" id="pbTags"></div>
+        </div>
+
+        <section class="pb-faq-wrap" id="pbFaqWrap" aria-label="Playbook FAQ">
+          <div class="pb-faq-left">
+            <span class="pb-faq-left__eyebrow">FAQ</span>
+            <h2>Frequently Asked <em>Questions</em></h2>
+            <p>Straight answers from our engineering &amp; rescue leads before you book a 20-minute call.</p>
+          </div>
+          <div class="pb-faq-card">
+            <div class="pb-faq-card__head">
+              <span class="pb-faq-card__ava" aria-hidden="true">
+                <img src="assets/logo/futuriloop-symbol-lime.svg" alt="">
+              </span>
+              <div>
+                <strong>Ask Futuriloop</strong>
+                <span>Senior Engineering Desk &middot; Usually replies in under 1 hour</span>
+              </div>
+            </div>
+            <div class="pb-faq-chat" aria-live="polite">
+              <div class="pb-faq-q" id="pbFaqQ"></div>
+              <div class="pb-faq-a" id="pbFaqA"></div>
+            </div>
+            <div class="pb-faq-pills-lbl">People Also Ask</div>
+            <div class="pb-faq-pills" id="pbFaqPills"></div>
+            <div class="pb-faq-foot">
+              <span>Have a specific stack or rescue deadline?</span>
+              <a href="https://calendly.com/faizanbinnaeem/20min" target="_blank" rel="noopener">Book a Free 20-Min Call &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="pb-related-head">
+          <h2>Keep reading</h2>
+          <a href="blog.html">All playbooks &rarr;</a>
+        </div>
+        <div class="pb-related-grid" id="pbRelatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-footer">
+    <div class="page-x" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="assets/logo/futuriloop-wordmark-for-dark-bg.svg" alt="Futuriloop" width="128" height="25">
+        <span style="font-size:13px;color:rgba(232,238,244,0.68);">US Company &middot; New Mexico, USA &middot; Worldwide Delivery</span>
+      </div>
+      <div style="display:flex;gap:20px;font-size:13px;padding-right:76px;flex-wrap:wrap;">
+        <a href="index.html" style="color:#E8EEF4;text-decoration:none;">Home</a>
+        <a href="services.html" style="color:#E8EEF4;text-decoration:none;">Services</a>
+        <a href="case-studies.html" style="color:#E8EEF4;text-decoration:none;">Case Studies</a>
+        <a href="mailto:support@futuriloop.com" style="color:#C6F432;font-weight:700;text-decoration:none;">support@futuriloop.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/playbooks-data.js?v=3"></script>
+  <script src="assets/js/main.js?v=form5" defer></script>
+  <script>
+    (function () {
+      const list = window.FL_PLAYBOOKS || [];
+      const params = new URLSearchParams(window.location.search);
+      const reqId = params.get("id");
+      const pb = list.find((item) => item.id === reqId) || list[0];
+      if (!pb) return;
+
+      const ICONS = {
+        search: '<svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        layers: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 3L2.5 7L10 11L17.5 7L10 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2.5 10.5L10 14.5L17.5 10.5M2.5 14L10 18L17.5 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        code: '<svg viewBox="0 0 20 20" fill="none"><path d="M7 6L3 10L7 14M13 6L17 10L13 14M11 4.5L9 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        check: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.7"/><path d="M6.8 10.2L9 12.4L13.5 7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        wave: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 10h2M7 6v8M10 3.5v13M13 6.5v7M16 9v2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+        db: '<svg viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5" rx="6.5" ry="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 5v10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="currentColor" stroke-width="1.7"/></svg>',
+        shield: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5L4 5v4.5c0 4.2 2.6 7.4 6 8.5 3.4-1.1 6-4.3 6-8.5V5l-6-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 10l1.8 1.8 3.5-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        phone: '<svg viewBox="0 0 20 20" fill="none"><path d="M5.5 3.5h2.7l1.2 3.2-1.6 1.3a9.5 9.5 0 004.2 4.2l1.3-1.6 3.2 1.2v2.7a1.5 1.5 0 01-1.6 1.5A12.5 12.5 0 014 5.1 1.5 1.5 0 015.5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+        bolt: '<svg viewBox="0 0 20 20" fill="none"><path d="M11 2.5L4.5 11h5l-1 6.5L15.5 9h-5l.5-6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+      };
+
+      function renderGraphic(g) {
+        if (!g) return "";
+        let inner = "";
+        if (g.type === "compare") {
+          inner = `<div class="pb-g-compare">
+            <div class="pb-g-col pb-g-col--bad">
+              <div class="pb-g-col__head"><strong>${g.leftTitle}</strong><span class="pb-g-pill pb-g-pill--bad">${g.leftBadge}</span></div>
+              <ul class="pb-g-list">${(g.leftItems || []).map((it) => `<li><span class="pb-g-ico-bad" aria-hidden="true">&times;</span><span>${it}</span></li>`).join("")}</ul>
+            </div>
+            <div class="pb-g-arrow" aria-hidden="true">&rarr;</div>
+            <div class="pb-g-col pb-g-col--good">
+              <div class="pb-g-col__head"><strong>${g.rightTitle}</strong><span class="pb-g-pill pb-g-pill--good">${g.rightBadge}</span></div>
+              <ul class="pb-g-list">${(g.rightItems || []).map((it) => `<li><span class="pb-g-ico-good" aria-hidden="true">&#10003;</span><span>${it}</span></li>`).join("")}</ul>
+            </div>
+          </div>`;
+        } else if (g.type === "steps") {
+          inner = `<div class="pb-g-steps">${(g.steps || []).map((st) => `
+            <div class="pb-g-step">
+              <span class="pb-g-step__tag">${st.tag}</span>
+              <span class="pb-g-step__ico" aria-hidden="true">${ICONS[st.icon] || ICONS.check}</span>
+              <strong>${st.title}</strong>
+              <p>${st.desc}</p>
+            </div>`).join("")}</div>`;
+        } else if (g.type === "quadrant") {
+          inner = `<div class="pb-g-quad">${(g.items || []).map((q) => `
+            <div class="pb-g-qcard">
+              <div class="pb-g-qcard__top">
+                <span class="pb-g-qcard__tag">${q.tag}</span>
+                <span class="pb-g-step__ico" aria-hidden="true">${ICONS[q.icon] || ICONS.shield}</span>
+              </div>
+              <strong>${q.title}</strong>
+              <p>${q.desc}</p>
+            </div>`).join("")}</div>`;
+        } else if (g.type === "funnel") {
+          inner = `<div class="pb-g-funnel-grid">
+            <div class="pb-g-funnel">${(g.stages || []).map((st) => `
+              <div class="pb-g-fstage" style="width:${st.width || 100}%">
+                <span>${st.label}</span>
+                <strong>${st.value}</strong>
+              </div>`).join("")}</div>
+            <div class="pb-g-kpis">
+              ${(g.kpis || []).map((k) => `<div class="pb-g-kpi"><strong>${k.stat}</strong><span>${k.label}</span></div>`).join("")}
+              ${g.callout ? `<div class="pb-g-callout">${g.callout}</div>` : ""}
+            </div>
+          </div>`;
+        } else if (g.type === "architecture") {
+          inner = `<div class="pb-g-arch">
+            <div class="pb-g-node pb-g-node--src"><strong>${g.source.label}</strong><span>${g.source.sub}</span></div>
+            <div class="pb-g-connector" aria-hidden="true"></div>
+            <div class="pb-g-node pb-g-node--hub"><strong>${g.hub.label}</strong><span>${g.hub.sub}</span></div>
+            <div class="pb-g-connector" aria-hidden="true"></div>
+            <div class="pb-g-targets">${(g.targets || []).map((t) => `
+              <div class="pb-g-target pb-g-target--${t.tone || "navy"}">
+                <strong>${t.label}</strong>
+                <span>${t.sub}</span>
+              </div>`).join("")}</div>
+          </div>`;
+        }
+
+        return `<figure class="pb-graphic">
+          <div class="pb-graphic__top">
+            <span class="pb-graphic__brand"><img src="assets/logo/futuriloop-symbol-lime.svg" alt="">futuriloop</span>
+            <span class="pb-graphic__kicker">${g.kicker || "VISUAL PLAYBOOK"}</span>
+          </div>
+          <h3 class="pb-graphic__title">${g.titlePre || ""} <span class="pb-graphic__hl">${g.titleHighlight || ""}</span></h3>
+          ${inner}
+          ${g.caption ? `<figcaption class="pb-graphic__cap">${g.caption}</figcaption>` : ""}
+        </figure>`;
+      }
+
+      document.title = pb.title + " | Futuriloop";
+      document.getElementById("pbHeroImg").src = pb.heroImg;
+      document.getElementById("pbMeta").textContent = `${pb.category} · ${pb.date} · ${pb.readTime}`;
+      document.getElementById("pbTitle").textContent = pb.title;
+      document.getElementById("pbSubtitle").textContent = pb.subtitle;
+      document.getElementById("pbAuthor").textContent = pb.author;
+      document.getElementById("pbAuthorRole").textContent = pb.authorRole;
+      document.getElementById("pbWrittenBy").textContent = pb.author;
+      document.getElementById("pbPullQuote").textContent = pb.pullQuote;
+
+      const caseLink = document.getElementById("pbCaseLink");
+      if (caseLink && pb.relatedCaseStudy) {
+        caseLink.href = pb.relatedCaseStudy;
+        caseLink.textContent = pb.relatedCaseLabel || "View case study →";
+      }
+
+      const tocEl = document.getElementById("pbTocList");
+      const secEl = document.getElementById("pbSections");
+      tocEl.innerHTML = pb.sections
+        .map((s, idx) => `<li><a href="#${s.id}" class="${idx === 0 ? "is-active" : ""}">${s.heading}</a></li>`)
+        .join("");
+
+      secEl.innerHTML = pb.sections
+        .map((s) => {
+          let html = `<section class="pb-section" id="${s.id}"><h2>${s.heading}</h2>`;
+          if (s.paragraphs) html += s.paragraphs.map((p) => `<p>${p}</p>`).join("");
+          if (s.graphic) html += renderGraphic(s.graphic);
+          if (s.bullets) html += `<ul>${s.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+          if (s.checklist) {
+            html += `<ul class="pb-checklist">${s.checklist
+              .map((c) => `<li><span class="pb-checklist__box" aria-hidden="true">&#10003;</span><span>${c}</span></li>`)
+              .join("")}</ul>`;
+          }
+          if (s.table) {
+            html += `<div class="pb-table-wrap"><table class="pb-table"><thead><tr>${s.table.headers
+              .map((h) => `<th>${h}</th>`)
+              .join("")}</tr></thead><tbody>${s.table.rows
+              .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+              .join("")}</tbody></table></div>`;
+          }
+          if (s.blockquote) html += `<blockquote class="pb-blockquote">&ldquo;${s.blockquote}&rdquo;</blockquote>`;
+          html += `</section>`;
+          return html;
+        })
+        .join("");
+
+      document.getElementById("pbTakeaways").innerHTML = (pb.takeaways || [])
+        .map((t) => `<article class="pb-takeaway"><span class="pb-takeaway__num">${t.num}</span><strong>${t.stat}</strong><p>${t.label}</p></article>`)
+        .join("");
+
+      document.getElementById("pbTags").innerHTML = (pb.tags || []).map((tag) => `<span>${tag}</span>`).join("");
+
+      /* Interactive Ask Futuriloop FAQ */
+      const faqWrap = document.getElementById("pbFaqWrap");
+      const faqs = pb.faqs || [];
+      if (faqs.length && faqWrap) {
+        const qEl = document.getElementById("pbFaqQ");
+        const aEl = document.getElementById("pbFaqA");
+        const pillsEl = document.getElementById("pbFaqPills");
+        const setFaq = (idx) => {
+          const item = faqs[idx] || faqs[0];
+          qEl.textContent = item.q;
+          aEl.textContent = item.a;
+          Array.from(pillsEl.querySelectorAll("button")).forEach((btn, i) => {
+            btn.setAttribute("aria-pressed", String(i === idx));
+          });
+        };
+        pillsEl.innerHTML = faqs
+          .map((f, i) => `<button type="button" class="pb-faq-pill" aria-pressed="${i === 0 ? "true" : "false"}">${f.q}</button>`)
+          .join("");
+        Array.from(pillsEl.querySelectorAll("button")).forEach((btn, i) => {
+          btn.addEventListener("click", () => setFaq(i));
+        });
+        setFaq(0);
+      } else if (faqWrap) {
+        faqWrap.hidden = true;
+      }
+
+      const related = list.filter((item) => item.id !== pb.id).slice(0, 3);
+      document.getElementById("pbRelatedGrid").innerHTML = related
+        .map(
+          (r) => `<a class="pb-rel-card" href="playbook.html?id=${encodeURIComponent(r.id)}">
+            <div class="pb-rel-card__media"><img src="${r.heroImg}" alt="${r.title}" loading="lazy"></div>
+            <div class="pb-rel-card__body">
+              <span class="pb-rel-card__cat">${r.shortCat}</span>
+              <h3>${r.title}</h3>
+              <div class="pb-rel-card__foot">${r.date} &middot; ${r.readTime}</div>
+            </div>
+          </a>`
+        )
+        .join("");
+
+      const tocLinks = Array.from(tocEl.querySelectorAll("a"));
+      const secNodes = pb.sections.map((s) => document.getElementById(s.id)).filter(Boolean);
+      if ("IntersectionObserver" in window && secNodes.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id));
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        secNodes.forEach((n) => io.observe(n));
+      }
+    })();
+  </script>
+  <script src="assets/js/services-mega-nav.js?v=7" defer></script>
+</body>
+
+</html>
