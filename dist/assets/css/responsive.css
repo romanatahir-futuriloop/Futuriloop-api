@@ -1392,6 +1392,59 @@ canvas {
     padding: 4px 9px !important;
     font-size: 10.5px !important;
   }
+
+  /* AI Proof ("Don't take our word — Ask your AI") Mobile 2+3 Grid Layout */
+  .fl-aiproof-sec {
+    padding-top: 32px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .fl-aiproof-card {
+    padding: 18px 16px !important;
+    border-radius: 20px !important;
+    gap: 16px !important;
+  }
+
+  .fl-aiproof-top {
+    gap: 12px !important;
+    align-items: center !important;
+  }
+
+  .fl-aiproof-badge {
+    padding: 9px 12px !important;
+    font-size: 11.5px !important;
+    gap: 8px !important;
+  }
+
+  .fl-aiproof-badge svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .fl-aiproof-title {
+    font-size: 14.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .fl-aiproof-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .fl-aiproof-grid > .fl-aiproof-btn:nth-child(1),
+  .fl-aiproof-grid > .fl-aiproof-btn:nth-child(2) {
+    grid-column: span 3 !important;
+  }
+
+  .fl-aiproof-grid > .fl-aiproof-btn:nth-child(3),
+  .fl-aiproof-grid > .fl-aiproof-btn:nth-child(4),
+  .fl-aiproof-grid > .fl-aiproof-btn:nth-child(5) {
+    grid-column: span 2 !important;
+    padding: 10px 6px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+  }
 }
 
 @media (min-width: 768px) {
