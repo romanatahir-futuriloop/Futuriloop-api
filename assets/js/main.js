@@ -1774,6 +1774,22 @@
     });
   }
 
+  // Real-app screen rotator inside the products phone (BeesApp / Apaale)
+  const shotApps = Array.from(document.querySelectorAll(".fl-mini-app--shots"));
+  if (shotApps.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+      shotApps.forEach((app) => {
+        if (!app.classList.contains("is-active")) return;
+        const shots = Array.from(app.querySelectorAll(".fl-shot"));
+        const dots = Array.from(app.querySelectorAll(".fl-shot-dots i"));
+        if (shots.length < 2) return;
+        const cur = shots.findIndex((s) => s.classList.contains("is-on"));
+        const next = (cur + 1) % shots.length;
+        shots.forEach((s, i) => s.classList.toggle("is-on", i === next));
+        dots.forEach((d, i) => d.classList.toggle("is-on", i === next));
+      });
+    }, 3200);
+  }
   // Interactive Envision Art AI mini phone controls
   const envCanvas = document.getElementById("flEnvCanvas");
   const envToast = document.getElementById("flEnvToast");

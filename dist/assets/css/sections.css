@@ -15998,3 +15998,104 @@
     font-size: 12.5px;
   }
 }
+/* ==========================================================================
+   Products showcase: REAL app screens inside the phone (matches each thumbnail)
+   ========================================================================== */
+.fl-mini-app--shots {
+  padding: 0 !important;
+  gap: 0 !important;
+  position: relative;
+  background: #0B1F33 !important;
+}
+
+.fl-prod-phone .fl-shot-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.fl-mini-app--shots[data-app-screen="freight"] .fl-shot-stage {
+  background: #e3fbbc;
+}
+
+.fl-prod-phone .fl-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: top center !important;
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.55s ease;
+}
+
+.fl-prod-phone .fl-shot.is-on {
+  opacity: 1;
+}
+
+/* Apaale screens come from store-style frames: crop to just the phone screen */
+.fl-prod-phone .fl-shot--crop {
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: 154.29%;
+  height: auto !important;
+  object-fit: fill;
+  transform: translate(-17.59%, -31.25%);
+}
+
+.fl-shot-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(11, 31, 51, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.fl-shot-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.fl-shot-dots i.is-on {
+  width: 14px;
+  border-radius: 999px;
+  background: #C6F432;
+}
+
+/* Phone glow follows the product brand colour */
+.fl-prod-phone--interactive[data-active-app="saas"] {
+  box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 212, 0, 0.55), 0 0 36px -6px rgba(255, 212, 0, 0.42) !important;
+}
+
+.fl-prod-phone--interactive[data-active-app="freight"] {
+  box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(52, 190, 90, 0.6), 0 0 36px -6px rgba(52, 190, 90, 0.45) !important;
+}
+
+@media (min-width: 768px) {
+  .fl-prod-phone.fl-prod-phone--interactive {
+    width: clamp(190px, 30%, 236px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-prod-phone .fl-shot {
+    transition: none;
+  }
+}
