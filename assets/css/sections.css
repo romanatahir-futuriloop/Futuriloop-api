@@ -3815,27 +3815,30 @@
 
 /* Floating Back-to-Top Button */
 .fl-aiproof-sec {
-  padding-top: 44px;
-  padding-bottom: 12px;
+  padding-top: 48px;
+  padding-bottom: 16px;
   background: var(--color-paper, #F4F7FA);
 }
 
 .fl-aiproof-card {
-  max-width: 920px;
+  width: 100%;
+  max-width: 1060px;
   margin: 0 auto;
-  padding: 24px 28px;
+  padding: 26px 32px;
   border-radius: 24px;
   background: #FFFFFF;
   border: 2px solid #0B1F33;
   box-shadow: 0 6px 0 #0B1F33, 0 22px 44px -18px rgba(11, 31, 51, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
+  box-sizing: border-box;
 }
 
 .fl-aiproof-top {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 18px;
 }
 
@@ -3882,11 +3885,10 @@
 }
 
 .fl-aiproof-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
 }
 
 .fl-aiproof-btn {
@@ -3894,8 +3896,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 10px 20px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  box-sizing: border-box;
   border-radius: 14px;
   background: #FFFFFF;
   color: #0B1F33;

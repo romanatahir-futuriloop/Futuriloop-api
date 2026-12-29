@@ -536,6 +536,9 @@ try {
     if (Test-Path $fullPath -PathType Leaf) {
       $ext = [System.IO.Path]::GetExtension($fullPath).ToLowerInvariant()
       $res.ContentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
+      if ($ext -in @(".html", ".css", ".js")) {
+        $res.Headers.Add("Cache-Control", "no-cache, must-revalidate")
+      }
       $bytes = [System.IO.File]::ReadAllBytes($fullPath)
       $res.ContentLength64 = $bytes.Length
       $res.StatusCode = 200
