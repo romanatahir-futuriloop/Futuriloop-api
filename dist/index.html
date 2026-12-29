@@ -1,7 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NV6NVVRS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Futuriloop | Plug-In CTO Partner, Custom Software & 48-Hr AI Rescue</title>
@@ -19,8 +26,8 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=navy0b1f33">
   <link rel="stylesheet" href="assets/css/base.css?v=walogo2">
   <link rel="stylesheet" href="assets/css/nav.css?v=navy0b1f33">
-  <link rel="stylesheet" href="assets/css/sections.css?v=phone3">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=mob2">
+  <link rel="stylesheet" href="assets/css/sections.css?v=phone4">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=mob6">
 
   <style id="flNoNavFlash">.top-strip{display:none!important}header.site-header,header.ab-header,header.sv-header,header.pg-header{visibility:hidden;height:68px;overflow:hidden}</style>
   <!-- FL-SEO-START -->
@@ -1978,7 +1985,7 @@
                   <img class="fl-ba-favicon" id="flBaFavicon" src="assets/logo/futuriloop-symbol-lime.svg?v=navy0b1f33"
                     alt="" width="18" height="18">
                   <input class="fl-ba-input" id="flBaInput" type="text"
-                    placeholder="Enter domain (e.g. stripe.com)"
+                    placeholder="Enter domain (stripe.com)"
                     aria-label="Enter any website URL for real live audit">
                   <button class="fl-ba-go" id="flBaSubmit" type="submit">Scan Live</button>
                 </form>
@@ -2008,20 +2015,6 @@
                     <img id="flBaBeforeImg"
                       src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1366 850'%3E%3Crect width='1366' height='850' fill='%230B1F33'/%3E%3C/svg%3E"
                       alt="Live captured homepage preview" width="1366" height="850">
-                    <!-- Sleek Visual Radar Empty-State -->
-                    <div class="fl-real-prompt fl-real-prompt--visual" id="flRealPrompt">
-                      <div class="fl-scan-radar" aria-hidden="true">
-                        <span class="fl-scan-radar__ring"></span>
-                        <span class="fl-scan-radar__ring fl-scan-radar__ring--2"></span>
-                        <span class="fl-scan-radar__core"></span>
-                      </div>
-                      <strong>Drop any URL &amp; hit <em style="color:#C6F432;font-style:normal;">Scan Live</em></strong>
-                      <div class="fl-scan-chips" aria-hidden="true">
-                        <span>&#9889; Speed</span>
-                        <span>&#128269; SEO</span>
-                        <span>&#127919; Funnel</span>
-                      </div>
-                    </div>
                     <!-- Live Headless Chrome Loading Overlay -->
                     <div class="fl-ba-loading" id="flBaLoading" hidden>
                       <div class="fl-ba-spinner" aria-hidden="true"></div>
@@ -2444,7 +2437,8 @@
               (data.facts || []).join('\n- ') + `\nFuturiloop Recommended Upgrades:\n- ` + (data.fixes || []).join('\n- ');
 
             if (founderNote) {
-              founderNote.innerHTML = '<strong>Real Audit Ready for ' + escHtml(data.host) + ':</strong> Click &ldquo;Get 3-Min Video&rdquo; to send these findings to the Futuriloop team.';
+              const contactBits = [data.detectedEmail, data.detectedPhone].filter(Boolean);
+              founderNote.innerHTML = contactBits.length ? '<strong>Detected on ' + escHtml(data.host) + ':</strong> ' + escHtml(contactBits.join(' · ')) : '<strong>Real Audit Ready for ' + escHtml(data.host) + ':</strong> Click &ldquo;Get 3-Min Video&rdquo; to send these findings to the Futuriloop team.';
             }
 
             // Await the parallel Chrome screenshot (often already ready or nearly done!)
@@ -2458,6 +2452,7 @@
 
             if (loadingBox) loadingBox.hidden = true;
             if (baSubmit) { baSubmit.disabled = false; baSubmit.textContent = 'Scan Live'; }
+            if (mailInput && !(mailInput.value || '').trim() && (data.detectedEmail || data.detectedPhone)) { dispatchAuditEmail('', true); }
           }
 
           let lastAuditData = null;
@@ -2467,67 +2462,81 @@
           const mailBtn = document.getElementById('flAuditEmailBtn');
           const mailStatus = document.getElementById('flAuditEmailStatus');
 
+          async function dispatchAuditEmail(manualEmail, isAuto) {
+            if (!lastAuditData || !lastAuditData.host || !mailBtn || !mailStatus) return;
+            const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+              ? ''
+              : ((window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8080' : '');
+
+            mailBtn.disabled = true;
+            if (!isAuto) mailBtn.textContent = 'Sending…';
+            mailStatus.hidden = true;
+
+            try {
+              const resp = await fetch(apiBase + '/api/send-audit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  email: manualEmail || '',
+                  detectedEmail: lastAuditData.detectedEmail || '',
+                  detectedPhone: lastAuditData.detectedPhone || '',
+                  autoOutreach: Boolean(isAuto),
+                  hp: mailHp ? mailHp.value : '',
+                  host: lastAuditData.host,
+                  finalUrl: lastAuditData.finalUrl,
+                  statusCode: lastAuditData.statusCode,
+                  responseMs: lastAuditData.responseMs,
+                  htmlKb: lastAuditData.htmlKb,
+                  title: lastAuditData.title,
+                  facts: lastAuditData.facts || [],
+                  fixes: lastAuditData.fixes || []
+                })
+              });
+              const resJson = await resp.json().catch(() => ({}));
+              mailStatus.hidden = false;
+              if (resp.ok && resJson.ok) {
+                mailStatus.className = 'fl-audit-mail-bar__status is-ok';
+                mailStatus.textContent = '✓ ' + (resJson.message || 'Personalized audit report sent!');
+                if (!isAuto && mailInput) mailInput.value = '';
+              } else {
+                mailStatus.className = 'fl-audit-mail-bar__status is-err';
+                mailStatus.textContent = '⚠ ' + (resJson.error || 'Could not send email right now. Please try again.');
+              }
+            } catch (_) {
+              mailStatus.hidden = false;
+              mailStatus.className = 'fl-audit-mail-bar__status is-err';
+              mailStatus.textContent = '⚠ Network error — make sure the /api/send-audit endpoint is reachable.';
+            } finally {
+              mailBtn.disabled = false;
+              mailBtn.textContent = 'Email My Report →';
+            }
+          }
+
           if (mailForm && mailInput && mailBtn && mailStatus) {
             mailForm.addEventListener('submit', async (e) => {
               e.preventDefault();
               const email = (mailInput.value || '').trim();
-              if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-                mailStatus.hidden = false;
-                mailStatus.className = 'fl-audit-mail-bar__status is-err';
-                mailStatus.textContent = 'Please enter a valid work email address.';
-                mailInput.focus();
-                return;
-              }
               if (!lastAuditData || !lastAuditData.host) {
                 mailStatus.hidden = false;
                 mailStatus.className = 'fl-audit-mail-bar__status is-err';
                 mailStatus.textContent = 'Please scan a website URL above first.';
                 return;
               }
-
-              const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-                ? ''
-                : ((window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8080' : '');
-
-              mailBtn.disabled = true;
-              mailBtn.textContent = 'Sending…';
-              mailStatus.hidden = true;
-
-              try {
-                const resp = await fetch(apiBase + '/api/send-audit', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    email,
-                    hp: mailHp ? mailHp.value : '',
-                    host: lastAuditData.host,
-                    finalUrl: lastAuditData.finalUrl,
-                    statusCode: lastAuditData.statusCode,
-                    responseMs: lastAuditData.responseMs,
-                    htmlKb: lastAuditData.htmlKb,
-                    title: lastAuditData.title,
-                    facts: lastAuditData.facts || [],
-                    fixes: lastAuditData.fixes || []
-                  })
-                });
-                const resJson = await resp.json().catch(() => ({}));
-                mailStatus.hidden = false;
-                if (resp.ok && resJson.ok) {
-                  mailStatus.className = 'fl-audit-mail-bar__status is-ok';
-                  mailStatus.textContent = '✓ ' + (resJson.message || ('Personalized audit report sent to ' + email + '!'));
-                  mailInput.value = '';
-                } else {
-                  mailStatus.className = 'fl-audit-mail-bar__status is-err';
-                  mailStatus.textContent = '⚠ ' + (resJson.error || 'Could not send email right now. Please try again.');
-                }
-              } catch (_) {
+              if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
                 mailStatus.hidden = false;
                 mailStatus.className = 'fl-audit-mail-bar__status is-err';
-                mailStatus.textContent = '⚠ Network error — make sure the /api/send-audit endpoint is reachable.';
-              } finally {
-                mailBtn.disabled = false;
-                mailBtn.textContent = 'Email My Report →';
+                mailStatus.textContent = 'Please enter a valid work email address.';
+                mailInput.focus();
+                return;
               }
+              if (!email && !lastAuditData.detectedEmail && !lastAuditData.detectedPhone) {
+                mailStatus.hidden = false;
+                mailStatus.className = 'fl-audit-mail-bar__status is-err';
+                mailStatus.textContent = 'Please enter your email (none detected on scanned site).';
+                mailInput.focus();
+                return;
+              }
+              await dispatchAuditEmail(email, false);
             });
           }
 
@@ -3896,7 +3905,7 @@
             </a>
             <div class="fl-footer-rating">
               <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <strong>4.9&#9733; &middot; 100+ Projects Delivered</strong>
+              <strong>4.9&#9733; Client Rating</strong>
             </div>
 
             <div class="fl-footer-meta">

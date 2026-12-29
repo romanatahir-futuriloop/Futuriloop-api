@@ -112,6 +112,16 @@
   /* ---------- 5. Scroll-Reveal (fade-up 24px, 0.6s, stagger 80ms) + Count-Up */
   const revealEls = $$(".reveal");
   if ("IntersectionObserver" in window && revealEls.length && !prefersReduced) {
+    const revealVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        if (el.classList.contains("active")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 60) {
+          el.classList.add("active");
+        }
+      });
+    };
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -123,9 +133,20 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
     revealEls.forEach((el) => io.observe(el));
+    let revealRaf = 0;
+    const onScrollReveal = () => {
+      if (revealRaf) return;
+      revealRaf = requestAnimationFrame(() => {
+        revealRaf = 0;
+        revealVisible();
+      });
+    };
+    window.addEventListener("scroll", onScrollReveal, { passive: true });
+    window.addEventListener("hashchange", revealVisible);
+    revealVisible();
   } else {
     revealEls.forEach((el) => el.classList.add("active"));
   }

@@ -3816,8 +3816,8 @@
 /* Floating Back-to-Top Button */
 .back-to-top {
   position: fixed;
-  right: 29px;
-  bottom: 112px;
+  right: 37px;
+  bottom: 116px;
   z-index: 90;
   width: 44px;
   height: 44px;
@@ -7085,7 +7085,6 @@
   height: 4px;
   border-radius: 999px;
   background: #C6F432;
-  transform: rotate(-1.5deg);
 }
 
 .services-3d-sub {

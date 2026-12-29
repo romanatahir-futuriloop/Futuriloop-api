@@ -32,6 +32,76 @@ function decodeEntities(str) {
     .trim();
 }
 
+function extractContacts(html, host) {
+  const emailSet = new Set();
+  const junkEmailRe = /\.(png|jpe?g|gif|svg|webp|ico|css|js|woff2?|ttf|eot|mp4|pdf)$/i;
+  const junkDomainRe = /(example\.com|sentry\.io|wixpress\.com|w3\.org|schema\.org|googletagmanager\.com|google\.com|cloudflare\.com)/i;
+  const noReplyRe = /^(no-?reply|donotreply|mailer-daemon|postmaster|bounce)@/i;
+
+  const addEmail = (raw) => {
+    const e = decodeEntities(raw || "").replace(/^mailto:/i, "").split("?")[0].trim().toLowerCase();
+    if (!e || e.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return;
+    if (junkEmailRe.test(e) || junkDomainRe.test(e) || noReplyRe.test(e)) return;
+    emailSet.add(e);
+  };
+
+  // 1. Prioritize mailto: links
+  const mailtoMatches = html.match(/href\s*=\s*["']mailto:([^"'>\s]+)["']/gi) || [];
+  for (const m of mailtoMatches) {
+    const val = m.replace(/^href\s*=\s*["']mailto:/i, "").replace(/["']$/, "");
+    addEmail(val);
+  }
+
+  // 2. Scan visible text (strip scripts/styles/tags)
+  const visibleText = decodeEntities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+  );
+  const textEmails = visibleText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+  for (const te of textEmails) addEmail(te);
+
+  const hostBase = (host || "").replace(/^www\./i, "").toLowerCase();
+  const detectedEmails = Array.from(emailSet)
+    .sort((a, b) => {
+      const aMatch = hostBase && a.endsWith("@" + hostBase) ? 0 : 1;
+      const bMatch = hostBase && b.endsWith("@" + hostBase) ? 0 : 1;
+      return aMatch - bMatch;
+    })
+    .slice(0, 5);
+
+  // Phone extraction: tel: links first, then visible text patterns
+  const phoneSet = new Set();
+  const addPhone = (raw) => {
+    const cleaned = (raw || "").replace(/^tel:/i, "").trim();
+    const digits = cleaned.replace(/\D/g, "");
+    if (digits.length < 7 || digits.length > 15) return;
+    if (/^(\d)\1+$/.test(digits)) return;
+    if (/^(19|20)\d{6}$/.test(digits)) return;
+    phoneSet.add(cleaned.replace(/\s+/g, " "));
+  };
+
+  const telMatches = html.match(/href\s*=\s*["']tel:([^"'>]+)["']/gi) || [];
+  for (const t of telMatches) {
+    const val = t.replace(/^href\s*=\s*["']tel:/i, "").replace(/["']$/, "");
+    addPhone(val);
+  }
+
+  const textPhones = visibleText.match(/(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,4})[\s.-]?\d{3,4}[\s.-]?\d{3,4}/g) || [];
+  for (const tp of textPhones) {
+    if (tp.length >= 9 && tp.length <= 22) addPhone(tp);
+  }
+
+  const detectedPhones = Array.from(phoneSet).slice(0, 5);
+  return {
+    detectedEmail: detectedEmails[0] || "",
+    detectedEmails,
+    detectedPhone: detectedPhones[0] || "",
+    detectedPhones
+  };
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
@@ -123,6 +193,8 @@ module.exports = async function handler(req, res) {
       fixes.push("Upgrade above-the-fold buyer CTA & lead routing so qualified visitors convert in under 60 seconds.");
     }
 
+    const contacts = extractContacts(html, host);
+
     return res.status(200).json({
       ok: true,
       host,
@@ -131,6 +203,10 @@ module.exports = async function handler(req, res) {
       responseMs,
       htmlKb,
       title,
+      detectedEmail: contacts.detectedEmail,
+      detectedEmails: contacts.detectedEmails,
+      detectedPhone: contacts.detectedPhone,
+      detectedPhones: contacts.detectedPhones,
       facts,
       fixes,
       fallbackShot: "https://s.wordpress.com/mshots/v1/" + encodeURIComponent(finalUrl) + "?w=1200"

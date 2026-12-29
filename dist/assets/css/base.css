@@ -925,8 +925,10 @@ ul, ol {
     border-width: 2px;
   }
   .back-to-top {
-    right: 20px;
-    bottom: 92px;
+    right: 23px;
+    bottom: 96px;
+    width: 44px;
+    height: 44px;
   }
 }
 

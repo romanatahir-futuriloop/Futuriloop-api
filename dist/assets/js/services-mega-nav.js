@@ -371,45 +371,46 @@
 
       /* Mobile Hamburger & Hoop-Style Floating Rounded Drawer */
       .fl-hnav-mobbtn {
-        display: none; width: 42px; height: 42px; border-radius: 999px;
+        display: none; width: 44px; height: 44px; border-radius: 999px;
         border: 1px solid rgba(11,31,51,0.1); background: rgba(255,255,255,0.92); color: #0B1F33;
         align-items: center; justify-content: center; cursor: pointer;
         transition: transform 0.18s ease, background 0.18s ease;
       }
       .fl-hnav-mobbtn:active { transform: scale(0.94); }
       .fl-hnav-drawer {
-        position: fixed; inset: 12px; z-index: 10000;
-        border-radius: 26px;
-        background: rgba(7, 21, 37, 0.96); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-        border: 1px solid rgba(198, 244, 50, 0.22);
-        box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.65);
-        padding: 18px 20px 22px; display: none; flex-direction: column; gap: 8px;
-        overflow-y: auto;
+        position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 10000;
+        border-radius: 0;
+        background: rgba(7, 21, 37, 0.98); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+        border: 0;
+        box-shadow: none;
+        padding: max(14px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+        display: none; flex-direction: column; gap: 6px;
+        overflow-y: auto; overscroll-behavior: contain;
         transform-origin: top center;
       }
-      .fl-hnav-drawer.is-open { display: flex; animation: flMobDrawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .fl-hnav-drawer.is-open { display: flex; animation: flMobDrawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
       @keyframes flMobDrawerIn {
-        from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      .fl-hnav-drawer__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .fl-hnav-drawer__close { width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #FFF; font-size: 20px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+      .fl-hnav-drawer__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
+      .fl-hnav-drawer__close { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #FFF; font-size: 20px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
       .fl-hnav-drawer__hero {
-        padding: 14px 16px; border-radius: 16px; margin-bottom: 4px;
+        padding: 11px 14px; border-radius: 14px; margin-bottom: 2px; flex-shrink: 0;
         background: linear-gradient(135deg, rgba(198,244,50,0.16) 0%, rgba(11,31,51,0.9) 65%);
         border: 1px solid rgba(198,244,50,0.28); color: #FFFFFF;
       }
-      .fl-hnav-drawer__hero span { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #C6F432; margin-bottom: 4px; }
-      .fl-hnav-drawer__hero p { margin: 0; font-size: 13.5px; line-height: 1.4; color: #E2E8F0; font-weight: 600; }
+      .fl-hnav-drawer__hero span { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #C6F432; margin-bottom: 2px; }
+      .fl-hnav-drawer__hero p { margin: 0; font-size: 13px; line-height: 1.35; color: #E2E8F0; font-weight: 600; }
       .fl-hnav-drawer a {
-        padding: 12px 15px; border-radius: 14px; color: #FFFFFF;
-        font-size: 15.5px; font-weight: 700; text-decoration: none;
+        padding: 10px 14px; border-radius: 12px; color: #FFFFFF; min-height: 44px;
+        font-size: 15px; font-weight: 700; text-decoration: none; flex-shrink: 0;
         display: flex; align-items: center; justify-content: space-between;
         background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
         transition: background 0.18s ease, border-color 0.18s ease;
       }
       .fl-hnav-drawer a:active { background: rgba(198,244,50,0.18); border-color: rgba(198,244,50,0.45); }
-      .fl-hnav-drawer__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+      .fl-hnav-drawer__foot { margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
       .fl-hnav-drawer a.fl-mob-mail { justify-content: center; font-size: 13.5px; color: #CBD5E1; background: transparent; border-color: rgba(255,255,255,0.14); padding: 10px 14px; }
       .fl-hnav-drawer a.fl-mob-cta { background: #C6F432; color: #0B1F33; justify-content: center; font-weight: 900; min-height: 46px; border-radius: 999px; border-color: #C6F432; }
 
@@ -760,8 +761,17 @@
       </div>
     `;
     document.body.appendChild(drawer);
-    header.querySelector("#flMobOpen").addEventListener("click", () => drawer.classList.add("is-open"));
-    drawer.querySelector(".fl-hnav-drawer__close").addEventListener("click", () => drawer.classList.remove("is-open"));
+    const setDrawerOpen = (open) => {
+      drawer.classList.toggle("is-open", open);
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    header.querySelector("#flMobOpen").addEventListener("click", () => setDrawerOpen(true));
+    drawer.querySelector(".fl-hnav-drawer__close").addEventListener("click", () => setDrawerOpen(false));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawerOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false);
+    });
 
     // Scroll progress bar + glass elevation transition on scroll
     const progressBar = document.createElement("span");

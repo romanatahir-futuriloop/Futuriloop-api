@@ -263,6 +263,45 @@ function Invoke-LiveHtmlAudit([string]$targetUrl) {
     $fixes.Add("Run A/B conversion testing on above-the-fold CTA to lift visitor-to-lead conversion rate")
   }
 
+  # Extract contact emails & phone numbers from scanned HTML
+  $emailSet = New-Object System.Collections.Generic.HashSet[string]
+  $junkEmail = '\.(png|jpe?g|gif|svg|webp|ico|css|js|woff2?|ttf|eot|mp4|pdf)$'
+  $junkDom = '(example\.com|sentry\.io|wixpress\.com|w3\.org|schema\.org|googletagmanager\.com|google\.com|cloudflare\.com)'
+  $noReply = '^(no-?reply|donotreply|mailer-daemon|postmaster|bounce)@'
+
+  foreach ($mm in [regex]::Matches($html, '(?i)href\s*=\s*["'']mailto:([^"''>\s]+)["'']')) {
+    $cand = ($mm.Groups[1].Value -split '\?')[0].Trim().ToLowerInvariant()
+    if ($cand -match '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$' -and $cand -notmatch $junkEmail -and $cand -notmatch $junkDom -and $cand -notmatch $noReply) {
+      $null = $emailSet.Add($cand)
+    }
+  }
+  $plainHtml = ($html -replace '(?is)<script.*?</script>',' ') -replace '(?is)<style.*?</style>',' '
+  $plainHtml = $plainHtml -replace '<[^>]+>',' '
+  $visText = [System.Net.WebUtility]::HtmlDecode($plainHtml)
+  foreach ($em in [regex]::Matches($visText, '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}')) {
+    $cand = $em.Value.Trim().ToLowerInvariant()
+    if ($cand -notmatch $junkEmail -and $cand -notmatch $junkDom -and $cand -notmatch $noReply) {
+      $null = $emailSet.Add($cand)
+    }
+  }
+  $hostBase = ($u.Host -replace '^www\.','').ToLowerInvariant()
+  $detectedEmails = @($emailSet | Sort-Object { if ($_.EndsWith("@$hostBase")) { 0 } else { 1 } } | Select-Object -First 5)
+
+  $phoneSet = New-Object System.Collections.Generic.HashSet[string]
+  foreach ($tm in [regex]::Matches($html, '(?i)href\s*=\s*["'']tel:([^"''>]+)["'']')) {
+    $pCand = ($tm.Groups[1].Value -replace '\s+',' ').Trim()
+    $pDigits = $pCand -replace '\D',''
+    if ($pDigits.Length -ge 7 -and $pDigits.Length -le 15) { $null = $phoneSet.Add($pCand) }
+  }
+  foreach ($pm in [regex]::Matches($visText, '(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,4})[\s.-]?\d{3,4}[\s.-]?\d{3,4}')) {
+    $pCand = ($pm.Value -replace '\s+',' ').Trim()
+    $pDigits = $pCand -replace '\D',''
+    if ($pCand.Length -ge 9 -and $pCand.Length -le 22 -and $pDigits.Length -ge 7 -and $pDigits.Length -le 15 -and $pDigits -notmatch '^(19|20)\d{6}$') {
+      $null = $phoneSet.Add($pCand)
+    }
+  }
+  $detectedPhones = @($phoneSet | Select-Object -First 5)
+
   $result = @{
     ok = $true
     host = $u.Host
@@ -273,6 +312,10 @@ function Invoke-LiveHtmlAudit([string]$targetUrl) {
     title = $title
     h1Count = $h1Count
     firstH1 = $firstH1
+    detectedEmail = if ($detectedEmails.Count -gt 0) { $detectedEmails[0] } else { "" }
+    detectedEmails = $detectedEmails
+    detectedPhone = if ($detectedPhones.Count -gt 0) { $detectedPhones[0] } else { "" }
+    detectedPhones = $detectedPhones
     facts = @($facts | Select-Object -First 4)
     fixes = @($fixes | Select-Object -First 4)
   }
@@ -406,16 +449,20 @@ try {
       $rawBody = $srBody.ReadToEnd()
       $srBody.Close()
       try { $bodyObj = $rawBody | ConvertFrom-Json } catch { $bodyObj = $null }
-      $toEmail = if ($bodyObj -and $bodyObj.email) { $bodyObj.email.Trim() } else { "" }
+      $manualEmail = if ($bodyObj -and $bodyObj.email) { $bodyObj.email.Trim() } else { "" }
+      $detectedEmail = if ($bodyObj -and $bodyObj.detectedEmail) { $bodyObj.detectedEmail.Trim() } else { "" }
+      $detectedPhone = if ($bodyObj -and $bodyObj.detectedPhone) { $bodyObj.detectedPhone.Trim() } else { "" }
       $hostName = if ($bodyObj -and $bodyObj.host) { $bodyObj.host.Trim() } else { "" }
+      $toEmail = if ($manualEmail -match '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$') { $manualEmail } elseif ($detectedEmail -match '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$') { $detectedEmail } else { "" }
+      $usedExtracted = (-not ($manualEmail -match '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$')) -and ($toEmail -or $detectedPhone)
 
-      if (-not ($toEmail -match '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$')) {
-        $respJson = @{ ok = $false; error = "Please enter a valid email address." } | ConvertTo-Json -Compress
-        $res.StatusCode = 400
-      } elseif (-not $hostName) {
+      if (-not $hostName) {
         $respJson = @{ ok = $false; error = "Please trace a website first." } | ConvertTo-Json -Compress
         $res.StatusCode = 400
-      } elseif ($env:RESEND_API_KEY) {
+      } elseif (-not $toEmail -and -not $detectedPhone) {
+        $respJson = @{ ok = $false; error = "Please enter a valid email address (no email or phone found on this site)." } | ConvertTo-Json -Compress
+        $res.StatusCode = 400
+      } elseif ($env:RESEND_API_KEY -and $toEmail) {
         try {
           $fromAddr = if ($env:RESEND_FROM_EMAIL) { $env:RESEND_FROM_EMAIL } else { "Futuriloop Audits <audits@futuriloop.com>" }
           $factsList = ($bodyObj.facts | ForEach-Object { "<li>$_</li>" }) -join ""
@@ -427,14 +474,21 @@ try {
             html = "<h2>Personalized Website Audit for $hostName</h2><p>HTTP $($bodyObj.statusCode) &middot; $($bodyObj.responseMs)ms &middot; $($bodyObj.htmlKb)KB</p><h3>Measured Facts</h3><ul>$factsList</ul><h3>Recommended Upgrades</h3><ul>$fixesList</ul>"
           } | ConvertTo-Json -Depth 5
           Invoke-RestMethod -Uri "https://api.resend.com/emails" -Method Post -Headers @{ Authorization = "Bearer $($env:RESEND_API_KEY)" } -ContentType "application/json" -Body $mailPayload | Out-Null
-          $respJson = @{ ok = $true; message = "Personalized audit report sent to $toEmail!" } | ConvertTo-Json -Compress
+          $msgText = if ($usedExtracted) { "Personalized audit automatically sent to $toEmail (found on $hostName)!" } else { "Personalized audit report sent to $toEmail!" }
+          $respJson = @{ ok = $true; autoExtracted = $usedExtracted; sentEmailTo = $toEmail; detectedPhone = $detectedPhone; message = $msgText } | ConvertTo-Json -Compress
           $res.StatusCode = 200
         } catch {
           $respJson = @{ ok = $false; error = "Resend error: $($_.Exception.Message)" } | ConvertTo-Json -Compress
           $res.StatusCode = 502
         }
       } else {
-        $respJson = @{ ok = $true; message = "Local preview mode: Personalized audit for $hostName ready for $toEmail (add RESEND_API_KEY on Vercel to send live emails)." } | ConvertTo-Json -Compress
+        $targetLabel = if ($toEmail) { $toEmail } else { "phone $detectedPhone" }
+        $msgText = if ($usedExtracted) {
+          "Local preview mode: Auto-detected $targetLabel on $hostName — personalized outreach queued (add RESEND_API_KEY on Vercel to send live emails)."
+        } else {
+          "Local preview mode: Personalized audit for $hostName ready for $toEmail (add RESEND_API_KEY on Vercel to send live emails)."
+        }
+        $respJson = @{ ok = $true; autoExtracted = $usedExtracted; sentEmailTo = $toEmail; detectedPhone = $detectedPhone; message = $msgText } | ConvertTo-Json -Compress
         $res.StatusCode = 200
       }
       $bytes = [System.Text.Encoding]::UTF8.GetBytes($respJson)

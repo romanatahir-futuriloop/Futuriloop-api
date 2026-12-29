@@ -862,10 +862,10 @@ canvas {
   }
 
   .back-to-top {
-    right: 14px !important;
-    bottom: 84px !important;
-    width: 40px !important;
-    height: 40px !important;
+    right: 23px !important;
+    bottom: 96px !important;
+    width: 44px !important;
+    height: 44px !important;
   }
 }
 
@@ -1169,11 +1169,72 @@ canvas {
     justify-content: center !important;
   }
 
-  /* Compact 2-Column Mobile Footer Directory + 88px Clearance for Floating FABs */
+  /* Compact 2-Column Mobile Footer Directory + Balanced 3rd Column + 88px Clearance for Floating FABs */
   .fl-footer-top-cols {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 24px 18px !important;
+    gap: 28px 16px !important;
+  }
+
+  .fl-footer-top-cols > .footer-col:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .fl-footer-top-cols > .footer-col:last-child:nth-child(odd) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+  }
+
+  .footer-col a {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  /* #why Option A / Option B stats: stack vertically on mobile to prevent $708,000/yr overlapping 4-6 Months */
+  #why .fl-cto-stats {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  #why .fl-cto-stats strong {
+    font-size: clamp(26px, 7.5vw, 34px) !important;
+  }
+
+  /* Case studies deck KPIs & CTA on mobile */
+  .deck-submetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .deck-submetrics > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .deck-cta-btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Products "Got a product idea of your own?" bar: stack cleanly on mobile */
+  .fl-prod-idea-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+
+  .fl-prod-idea-bar__copy {
+    flex: none !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+  }
+
+  .fl-prod-idea-bar .btn {
+    width: 100% !important;
+    min-height: 46px !important;
+    justify-content: center !important;
   }
 
   .fl-footer-cases-grid {
@@ -1190,6 +1251,152 @@ canvas {
     justify-content: flex-start !important;
     gap: 8px !important;
     overflow-x: auto;
+  }
+
+  /* Fix clipped FUTURILOOP footer watermark on narrow screens */
+  .footer-watermark {
+    font-size: clamp(2rem, 10.6vw, 3.4rem) !important;
+    letter-spacing: -0.04em !important;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Ensure comfortable >= 44px touch targets on mobile */
+  .deck-arrow {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .pill-btn {
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fl-cform__cc-select {
+    min-height: 44px !important;
+    height: 100% !important;
+  }
+
+  .fl-cform__terms a,
+  .fl-cform__sms-check a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  /* #process Live Audit Scanner: prevent cramped input, pill distortion & right-edge clipping */
+  .fl-ppane.is-active {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .fl-ppane__copy,
+  .fl-ppane__vis {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .fl-stepper__stage {
+    padding: 16px 12px !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+  }
+
+  .fl-ba-card,
+  .fl-real-scanner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .fl-ba-urlbar,
+  .fl-real-scanner .fl-ba-urlbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex-wrap: wrap !important;
+    border-radius: 16px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+
+  .fl-ba-input {
+    flex: 1 1 calc(100% - 32px) !important;
+    min-width: 0 !important;
+  }
+
+  .fl-ba-go,
+  .fl-real-scanner .fl-ba-go {
+    width: 100% !important;
+    min-height: 42px !important;
+    border-radius: 999px !important;
+    padding: 9px 14px !important;
+    font-size: 13px !important;
+  }
+
+  .fl-ba-niches,
+  .fl-real-scanner .fl-ba-niches {
+    justify-content: center !important;
+  }
+
+  .fl-ba-sample {
+    min-height: 36px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .fl-real-browser {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .fl-real-browser__bar {
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .fl-real-browser__url {
+    flex: 1 !important;
+    min-width: 0 !important;
+    font-size: 11.5px !important;
+  }
+
+  .fl-browser-dots {
+    display: none !important;
+  }
+
+  .fl-real-browser__screen {
+    height: auto !important;
+    min-height: 190px !important;
+  }
+
+  .fl-scan-radar {
+    flex: 0 0 auto !important;
+    width: 46px !important;
+    height: 46px !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .fl-scan-chips {
+    gap: 6px !important;
+  }
+
+  .fl-scan-chips span {
+    padding: 4px 9px !important;
+    font-size: 10.5px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    padding-right: 96px;
   }
 }
 
