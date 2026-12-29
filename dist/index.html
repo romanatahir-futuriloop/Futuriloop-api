@@ -2385,15 +2385,16 @@
             if (realHttpMeta) realHttpMeta.textContent = 'Crawling…';
 
             // Run REAL HTML Audit & Headless Chrome Screenshot IN PARALLEL (2x faster!)
-            const apiBase = (window.location.hostname === 'localhost' && window.location.port === '8080')
-              ? ''
-              : ((window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8080' : '');
-            const localShotUrl = apiBase + '/api/live-screenshot?url=' + encodeURIComponent(target.full);
+            const isLocalHost = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            const apiBase = isLocalHost
+              ? (window.location.port === '8080' ? '' : 'http://localhost:8080')
+              : (window.location.hostname.endsWith('.vercel.app') ? '' : 'https://futuriloop-api.vercel.app');
+            const localShotUrl = isLocalHost ? (apiBase + '/api/live-screenshot?url=' + encodeURIComponent(target.full)) : '';
             document.querySelectorAll('.fl-ba-sample').forEach(btn => {
               btn.classList.toggle('is-active', btn.dataset.sampleUrl === target.host);
             });
 
-            const shotPromise = loadImgPromise(localShotUrl, 13000).catch(() => null);
+            const shotPromise = localShotUrl ? loadImgPromise(localShotUrl, 13000).catch(() => null) : Promise.resolve(null);
             const auditPromise = (async () => {
               try {
                 const r = await fetch(apiBase + '/api/live-audit?url=' + encodeURIComponent(target.full));
@@ -2464,9 +2465,10 @@
 
           async function dispatchAuditEmail(manualEmail, isAuto) {
             if (!lastAuditData || !lastAuditData.host || !mailBtn || !mailStatus) return;
-            const apiBase = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-              ? ''
-              : ((window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8080' : '');
+            const isLocalHost = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            const apiBase = isLocalHost
+              ? (window.location.port === '8080' ? '' : 'http://localhost:8080')
+              : (window.location.hostname.endsWith('.vercel.app') ? '' : 'https://futuriloop-api.vercel.app');
 
             mailBtn.disabled = true;
             if (!isAuto) mailBtn.textContent = 'Sending…';
